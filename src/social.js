@@ -14,7 +14,7 @@
 
   // Every existing booking action gets a direct, user-supplied WhatsApp alternative.
   document.querySelectorAll('[data-book-call]').forEach(link => {
-    if (link.closest('#social-menu, #pet-panel') || link.matches('.call-disc')) return;
+    if (link.closest('#social-menu, #pet-panel') || link.matches('.call-disc, .ct-btn')) return;
     const pair = document.createElement('span');
     pair.className = 'booking-options';
     if (link.classList.contains('header-cta')) pair.classList.add('header-booking-options');

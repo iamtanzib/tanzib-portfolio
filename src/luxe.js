@@ -39,7 +39,7 @@
     if (e.isIntersecting) { e.target.classList.add('lx-in'); inView.unobserve(e.target); }
   }), { threshold: .25, rootMargin: '0px 0px -8% 0px' });
   const prepareHeading = h => { accent(h); split(h); inView.observe(h); };
-  $$('main h2:not(.tm-title)').forEach(prepareHeading);
+  $$('main h2:not(.tm-title):not(.ct-h)').forEach(prepareHeading);
   window.addEventListener('tanzib:page', () => { const t = $('#work-title'); if (!t.querySelector('.lx-w')) { t.classList.remove('lx-split', 'lx-in'); prepareHeading(t); } });
 
   // Section labels get an editorial index: (01), (02)…
@@ -82,37 +82,16 @@
 
   // Magnetic buttons: a small pull toward the pointer, released on leave.
   document.addEventListener('pointermove', e => {
-    const b = e.target.closest?.('.button, .call-disc');
+    const b = e.target.closest?.('.button, .call-disc, .ct-btn');
     if (!b || quiet()) return;
     const r = b.getBoundingClientRect(), k = b.matches('.call-disc') ? 24 : 10;
     b.style.setProperty('--lx-mx', `${((e.clientX - r.left) / r.width - .5) * k}px`);
     b.style.setProperty('--lx-my', `${((e.clientY - r.top) / r.height - .5) * k * .8}px`);
   }, { passive: true });
   document.addEventListener('pointerout', e => {
-    const b = e.target.closest?.('.button, .call-disc');
+    const b = e.target.closest?.('.button, .call-disc, .ct-btn');
     if (b && !b.contains(e.relatedTarget)) { b.style.removeProperty('--lx-mx'); b.style.removeProperty('--lx-my'); }
   });
-
-  // Play cursor over media; native cursor elsewhere.
-  const cursor = document.createElement('div');
-  cursor.className = 'lx-cursor'; cursor.setAttribute('aria-hidden', 'true');
-  document.body.append(cursor);
-  let x = -200, y = -200, cx = x, cy = y, raf = 0;
-  const follow = () => {
-    cx += (x - cx) * .2; cy += (y - cy) * .2;
-    cursor.style.setProperty('--x', `${cx}px`); cursor.style.setProperty('--y', `${cy}px`);
-    raf = Math.abs(x - cx) + Math.abs(y - cy) > .3 ? requestAnimationFrame(follow) : 0;
-  };
-  document.addEventListener('pointermove', e => {
-    if (e.pointerType !== 'mouse') return;
-    x = e.clientX; y = e.clientY;
-    const media = !quiet() && e.target.closest?.('.media-slot, .hero-reel');
-    if (media) cursor.textContent = media.matches('.hero-reel') ? 'Play reel' : (media.querySelector('.slot-play use')?.getAttribute('href') === '#diagonal' ? 'View' : 'Play');
-    if (media && !cursor.classList.contains('is-on')) { cx = x; cy = y; }
-    cursor.classList.toggle('is-on', !!media); root.classList.toggle('lx-cursor-active', !!media);
-    if (!raf) raf = requestAnimationFrame(follow);
-  }, { passive: true });
-  document.addEventListener('pointerleave', () => { cursor.classList.remove('is-on'); root.classList.remove('lx-cursor-active'); });
 
   // Contact aurora follows the pointer.
   const panel = $('.contact-panel');

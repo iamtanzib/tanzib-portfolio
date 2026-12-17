@@ -86,7 +86,7 @@
 
   const clock = () => {
     const time = new Intl.DateTimeFormat('en-GB',{timeZone:window.PORTFOLIO.booking?.timezone || 'Asia/Dhaka',hour:'2-digit',minute:'2-digit',hour12:true}).format(new Date());
-    $('#dhaka-clock').textContent=`${time} in Bangladesh · Working worldwide`;
+    $('#dhaka-clock').textContent=`It’s ${time} in Dhaka`;
   };
   clock(); setInterval(clock,60000);
 

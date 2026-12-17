@@ -1,104 +1,113 @@
+/* Pip: a small guide that turns a visit into a lead. Drag it anywhere; three taps build a brief for WhatsApp. */
 (() => {
   'use strict';
   const $ = s => document.querySelector(s);
+  const data = window.PORTFOLIO, cfg = data.pet || {};
   const pet = $('#studio-pet'), panel = $('#pet-panel'), toggle = $('#pet-toggle');
-  const title = $('#pet-title'), copy = $('#pet-copy'), actions = $('#pet-actions');
+  const copy = $('#pet-copy'), actions = $('#pet-actions'), stepEl = $('#pq-step'), hint = $('#pet-hint');
   const root = document.documentElement;
-  const petConfig=window.PORTFOLIO.pet || {};
-  $('.pet-name').textContent=(petConfig.name || 'Pip')+' · Guide';
-  $('#pet-invite').textContent=petConfig.hint || 'Need a little guide?';
-  let stage = -1, reactionTimer, pointerQueued = false, lastPointer;
   const reduced = () => root.classList.contains('motion-paused') || matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const remember = (key,value) => {try{sessionStorage.setItem(key,value);}catch{}};
-  const recalled = key => {try{return sessionStorage.getItem(key);}catch{return null;}};
-  pet.hidden = recalled('pip-hidden') === 'true';
-  const button = (action,label,primary=false) => `<button data-pet-action="${action}" class="${primary?'pet-primary':'pet-option'}">${label}<span aria-hidden="true">↗</span></button>`;
-  const booking = () => `<div class="pet-convert"><a class="pet-primary" data-book-call href="${window.PORTFOLIO.bookingUrl}">Book a call <span aria-hidden="true">↗</span></a><a class="pet-whatsapp" href="${window.PORTFOLIO.whatsappUrl}" target="_blank" rel="noopener noreferrer"><span class="social-logo whatsapp-logo" aria-hidden="true"></span> Chat on WhatsApp</a></div>`;
-  const dismissHint = () => {$('#pet-hint').hidden=true;remember('pip-introduced','true');};
-  function react(kind='happy') {
-    clearTimeout(reactionTimer); pet.classList.remove('pip-happy','pip-wave');
-    requestAnimationFrame(()=>{pet.classList.add('pip-'+kind);reactionTimer=setTimeout(()=>pet.classList.remove('pip-happy','pip-wave'),1300);});
-  }
-  function openPet(open,keyboard=false) {
-    panel.hidden=!open; pet.classList.toggle('pet-open',open);
-    toggle.setAttribute('aria-expanded',String(open));
-    toggle.setAttribute('aria-label',open?'Close Pip guide':'Meet Pip, your studio guide');
-    if(open){window.setContactOpen(false);dismissHint();react('wave');if(keyboard)actions.querySelector('button,a')?.focus();}
-  }
-  window.setPetOpen=openPet;
-  function clearTour(){document.querySelectorAll('.pip-tour-stop').forEach(el=>el.classList.remove('pip-tour-stop'));}
-  function welcome(){
-    stage=-1;clearTour();title.textContent=petConfig.greeting || 'Hey, I’m Pip.';
-    copy.textContent=petConfig.intro || 'Let me help you find your next great edit.';
-    actions.innerHTML=button('tour','Take the quick tour',true)+`<div class="pet-option-grid">${button('styles','Find my style')}${button('price','What does it cost?')}${button('project','I have a project')}</div>`;
-  }
-  const steps=[
-    {target:'#work',title:'Start with the work.',text:'Real edits for real clients. Hover or tap a card for a quick preview, then open it to watch with sound.'},
-    {target:'#reviews',title:'Hear it from clients.',text:'Real words from people Tanzib edits for, straight from WhatsApp, Slack and Instagram.'},
-    {target:'#pricing',title:'Pricing, made for you.',text:'No fixed packages. On a quick call Tanzib builds a price around your budget and your goals.'}
+  const store = (k, v) => { try { v === undefined ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} };
+  const recall = k => { try { return localStorage.getItem(k); } catch { return null; } };
+  const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  $('.pet-name').textContent = `${cfg.name || 'Pip'} · Ask me`;
+  pet.hidden = cfg.enabled === false || recall('pip-hidden') === 'true';
+
+  // The brief: three questions, then a WhatsApp message with the answers.
+  const Q = [
+    { q: 'What are you making?', o: ['Reels / Shorts', 'YouTube videos', 'Podcast clips', 'Ads / VSLs'] },
+    { q: 'Nice. How many videos a month?', o: ['Just one', '2–5', '6–15', '15+'] },
+    { q: 'Last one. Roughly what budget per month?', o: ['Under $200', '$200–500', '$500–1,000', '$1,000+'] }
   ];
-  async function tour(index){
-    stage=index;clearTour();const step=steps[index];
-    await window.goToPortfolioSection(step.target);
-    $(step.target).classList.add('pip-tour-stop');
-    openPet(true);
-    title.textContent=step.title;copy.textContent=step.text;
-    actions.innerHTML=`<div class="pet-progress" aria-label="Tour step ${index+1} of 3">${steps.map((_,i)=>`<i class="${i<=index?'done':''}"></i>`).join('')}<span>${index+1} / 3</span></div>`+
-      (index<2?button('next',index===0?'Next: client reviews':'Next: pricing',true):booking())+
-      `<div class="pet-tour-nav">${index?'<button data-pet-action="previous">← Previous</button>':'<span></span>'}<button data-pet-action="home">End tour</button></div>`;
-  }
-  const styles={short:{name:'Short-form',text:'Reels, Shorts and ads with a strong hook, clean captions and a rhythm that keeps people watching.'},long:{name:'YouTube & VSL',text:'Long-form stories and sales videos with pacing, B-roll and sound that hold attention to the end.'},podcast:{name:'Podcasts',text:'Cold opens and intros that turn a conversation into a scroll-stopping moment.'}};
-  function showStyle(category){
-    const style=styles[category];title.textContent=style.name+'? Nice.';copy.textContent=style.text;
-    actions.innerHTML=button('see-'+category,'Show me these edits',true)+button('project','Talk about my project');
-    react();
-  }
-  actions.addEventListener('click',event=>{
-    const el=event.target.closest('[data-pet-action]');if(!el)return;
-    const action=el.dataset.petAction;
-    if(action==='tour')tour(0);
-    else if(action==='next')tour(Math.min(2,stage+1));
-    else if(action==='previous')tour(Math.max(0,stage-1));
-    else if(action==='home')welcome();
-    else if(action==='styles'){
-      stage=-1;clearTour();title.textContent='What are we making?';copy.textContent='Pick a format. I’ll point you toward the right kind of work.';
-      actions.innerHTML=`<div class="pet-style-grid">${Object.entries(styles).map(([key,style])=>button('style-'+key,style.name)).join('')}</div><button class="pet-back" data-pet-action="home">← Back</button>`;
-    } else if(action.startsWith('style-'))showStyle(action.slice(6));
-    else if(action.startsWith('see-')){openPet(false);clearTour();window.selectPortfolioCategory?.(action.slice(4));window.goToPortfolioSection('#work');}
-    else if(action==='price'){stage=-1;clearTour();title.textContent='What will it cost?';copy.textContent='Every project gets a custom price that fits your budget. Book a quick call or message on WhatsApp and you will have a clear number fast.';actions.innerHTML=booking()+'<button class="pet-back" data-pet-action="home">← Back</button>';react();}
-    else if(action==='project'){
-      stage=-1;clearTour();title.textContent='Let’s make it happen.';copy.textContent='Tell Tanzib what you’re making, your timeline, and a reference you love. Call or chat—your choice.';
-      actions.innerHTML=booking()+'<button class="pet-back" data-pet-action="home">← Back</button>';react('wave');
-    }
+  const LABEL = ['Video', 'Per month', 'Budget'];
+  let answers = [];
+  const waLink = text => { try { const u = new URL(data.whatsappUrl); u.searchParams.set('text', text); return u.href; } catch { return data.whatsappUrl; } };
+  const chips = (list, kind) => `<div class="pq-chips">${list.map(([label, val]) => `<button type="button" class="pq-chip" data-${kind}="${esc(val)}">${esc(label)}</button>`).join('')}</div>`;
+  const say = (text, html, step = '') => { copy.textContent = text; actions.innerHTML = html; stepEl.textContent = step; };
+  const welcome = () => {
+    answers = [];
+    say(cfg.intro && !/Tiny legs/.test(cfg.intro) ? cfg.intro : 'Hey! I’m Pip. Looking for an editor? I can get you a price in 3 quick taps.',
+      chips([['Get a price', 'quote'], ['Show me reels', 'see:short'], ['Show me YouTube work', 'see:long'], ['Show me podcasts', 'see:podcast']], 'go'));
+  };
+  const ask = i => say(Q[i].q, chips(Q[i].o.map(o => [o, o]), 'answer'), `${i + 1} / 3`);
+  const summary = () => {
+    const msg = `Hi Tanzib! I found you through your portfolio.\n${answers.map((a, i) => `${LABEL[i]}: ${a}`).join('\n')}\nCan you send me a price?`;
+    say('Perfect. Here’s your brief. Send it and Tanzib replies with a price.',
+      `<dl class="pq-brief">${answers.map((a, i) => `<div><dt>${LABEL[i]}</dt><dd>${esc(a)}</dd></div>`).join('')}</dl>
+       <a class="pq-cta pq-wa" href="${esc(waLink(msg))}" target="_blank" rel="noopener noreferrer">Send this to Tanzib on WhatsApp</a>
+       <a class="pq-cta pq-call" data-book-call href="${esc(data.bookingUrl)}">Or book a 30-min call</a>`);
+  };
+  actions.addEventListener('click', e => {
+    const go = e.target.closest('[data-go]'), ans = e.target.closest('[data-answer]');
+    if (go) {
+      const v = go.dataset.go;
+      if (v === 'quote') return ask(0);
+      open(false); window.selectPortfolioCategory?.(v.slice(4)); window.goToPortfolioSection?.('#work');
+    } else if (ans) { answers.push(ans.dataset.answer); answers.length < 3 ? ask(answers.length) : summary(); }
+    if (e.target.closest('.pq-cta')) open(false);
   });
-  toggle.addEventListener('click',e=>{if(panel.hidden)react();openPet(panel.hidden,e.detail===0);});
-  $('#pet-close').addEventListener('click',()=>{openPet(false);clearTour();toggle.focus();});
-  $('#pet-hide').addEventListener('click',()=>{openPet(false);clearTour();pet.hidden=true;remember('pip-hidden','true');});
-  $('#show-pip').addEventListener('click',()=>{pet.hidden=false;remember('pip-hidden','false');welcome();openPet(true);toggle.focus({preventScroll:true});});
-  $('#pet-dismiss').addEventListener('click',dismissHint);
-  $('#pet-invite').addEventListener('click',()=>{dismissHint();openPet(true);});
-  $('#pet-highfive').addEventListener('click',()=>{react();copy.textContent='✋ That’s the energy. Now, let’s make something people want to watch.';});
-  document.addEventListener('click',e=>{
-    if(!panel.hidden&&!e.composedPath().includes(pet)&&!e.target.closest('#show-pip')){openPet(false);clearTour();}
-    if(e.target.closest('#pet-panel [data-book-call], #pet-panel [data-work-page]')){openPet(false);clearTour();}
+  $('#pq-reset').addEventListener('click', welcome);
+
+  // Panel placement: beside Pip, flipped to stay on screen. Phones get a bottom sheet.
+  const place = () => {
+    if (panel.hidden) return;
+    if (innerWidth <= 640) { panel.style.cssText = ''; panel.classList.add('is-sheet'); return; }
+    panel.classList.remove('is-sheet');
+    const r = toggle.getBoundingClientRect(), w = panel.offsetWidth, h = panel.offsetHeight, m = 12;
+    const left = Math.min(Math.max(m, r.left + r.width / 2 < innerWidth / 2 ? r.left : r.right - w), innerWidth - w - m);
+    const top = r.top - h - 10 > m ? r.top - h - 10 : Math.min(r.bottom + 10, innerHeight - h - m);
+    panel.style.left = `${left}px`; panel.style.top = `${Math.max(m, top)}px`;
+  };
+  const open = (on, keyboard = false) => {
+    panel.hidden = !on; pet.classList.toggle('pet-open', on);
+    toggle.setAttribute('aria-expanded', String(on));
+    if (on) { window.setContactOpen?.(false); hint.hidden = true; store('pip-introduced', '1'); place(); if (keyboard) actions.querySelector('button,a')?.focus(); }
+  };
+  window.setPetOpen = open;
+
+  // Drag: move past 6px and it's a drag, not a tap. Position is remembered.
+  const clamp = (x, y) => [Math.min(Math.max(8, x), innerWidth - toggle.offsetWidth - 8), Math.min(Math.max(8, y), innerHeight - toggle.offsetHeight - 8)];
+  const put = (x, y) => { [x, y] = clamp(x, y); pet.style.left = `${x}px`; pet.style.top = `${y}px`; pet.style.bottom = 'auto'; pet.style.right = 'auto'; };
+  try { const saved = JSON.parse(recall('pip-pos') || 'null'); if (saved) put(saved[0] * innerWidth, saved[1] * innerHeight); } catch {}
+  let drag = null, moved = false;
+  toggle.addEventListener('pointerdown', e => { if (e.button) return; const r = toggle.getBoundingClientRect(); drag = { dx: e.clientX - r.left, dy: e.clientY - r.top, x: e.clientX, y: e.clientY }; moved = false; });
+  addEventListener('pointermove', e => {
+    if (!drag) return;
+    if (!moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 6) return;
+    if (!moved) { moved = true; toggle.setPointerCapture?.(e.pointerId); pet.classList.add('is-dragging'); }
+    put(e.clientX - drag.dx, e.clientY - drag.dy); place();
   });
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){openPet(false);clearTour();toggle.focus();}});
-  // A living little character: eyes follow the pointer, hands wave nearby, taps squash and spring.
-  document.addEventListener('pointermove',e=>{
-    if(e.pointerType!=='mouse'||reduced()||pet.hidden||document.hidden)return;
-    lastPointer={x:e.clientX,y:e.clientY};if(pointerQueued)return;pointerQueued=true;
-    requestAnimationFrame(()=>{
-      pointerQueued=false;const r=toggle.getBoundingClientRect();
-      const x=lastPointer.x-r.left-r.width/2,y=lastPointer.y-r.top-r.height/2;
-      pet.style.setProperty('--look-x',`${Math.max(-4,Math.min(4,x/90))}px`);
-      pet.style.setProperty('--look-y',`${Math.max(-3,Math.min(3,y/100))}px`);
-      pet.classList.toggle('pip-curious',Math.hypot(x,y)<160);
+  addEventListener('pointerup', () => {
+    if (!drag) return; drag = null;
+    if (moved) { pet.classList.remove('is-dragging'); const r = toggle.getBoundingClientRect(); store('pip-pos', JSON.stringify([r.left / innerWidth, r.top / innerHeight])); setTimeout(() => { moved = false; }, 0); }
+  });
+  toggle.addEventListener('click', e => { if (moved) { moved = false; e.preventDefault(); return; } open(panel.hidden, e.detail === 0); });
+  addEventListener('resize', () => { const r = toggle.getBoundingClientRect(); if (pet.style.top) put(r.left, r.top); place(); });
+
+  $('#pet-close').addEventListener('click', () => { open(false); toggle.focus(); });
+  $('#pet-hide').addEventListener('click', () => { open(false); pet.hidden = true; store('pip-hidden', 'true'); });
+  $('#show-pip')?.addEventListener('click', () => { pet.hidden = false; store('pip-hidden'); welcome(); open(true); });
+  $('#pet-dismiss').addEventListener('click', () => { hint.hidden = true; store('pip-introduced', '1'); });
+  $('#pet-invite').addEventListener('click', () => { open(true); ask(0); });
+  document.addEventListener('click', e => { if (!panel.hidden && !e.composedPath().includes(pet) && !e.target.closest('#show-pip')) open(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { open(false); toggle.focus(); } });
+
+  // Eyes follow the pointer.
+  let queued = false, last;
+  document.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' || reduced() || pet.hidden || drag) return;
+    last = e; if (queued) return; queued = true;
+    requestAnimationFrame(() => {
+      queued = false; const r = toggle.getBoundingClientRect();
+      const x = last.clientX - r.left - r.width / 2, y = last.clientY - r.top - r.height / 2;
+      pet.style.setProperty('--look-x', `${Math.max(-4, Math.min(4, x / 90))}px`);
+      pet.style.setProperty('--look-y', `${Math.max(-3, Math.min(3, y / 100))}px`);
     });
-  },{passive:true});
-  $('#motion-toggle').addEventListener('click',()=>{if(reduced()){pet.style.setProperty('--look-x','0px');pet.style.setProperty('--look-y','0px');}});
+  }, { passive: true });
+
   welcome();
-  // One invitation per session, no automatic panel or focus stealing.
-  if(petConfig.enabled!==false&&petConfig.autoHint!==false&&!pet.hidden&&recalled('pip-introduced')!=='true')setTimeout(()=>{
-    if(panel.hidden&&$('#social-menu').hidden&&!document.querySelector('dialog[open]')&&!pet.hidden){$('#pet-hint').hidden=false;react('wave');remember('pip-introduced','true');}
-  },6500);
+  // One small hint per visitor, never an automatic panel.
+  if (cfg.autoHint !== false && !pet.hidden && recall('pip-introduced') !== '1') setTimeout(() => {
+    if (panel.hidden && $('#social-menu').hidden && !document.querySelector('dialog[open]') && !pet.hidden) { hint.hidden = false; store('pip-introduced', '1'); }
+  }, 7000);
 })();
