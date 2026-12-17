@@ -1,0 +1,17 @@
+@font-face{font-family:Manrope;font-style:normal;font-weight:400 800;font-display:swap;src:url(/fonts/manrope-latin.woff2) format("woff2")}
+.site-header{backdrop-filter:none}
+@keyframes film-reveal{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes frame-in{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes frame-out{to{opacity:0}}
+.depth-reveal:not(.depth-in){clip-path:none;rotate:none;translate:0 28px}
+.depth-reveal{transition:opacity .7s var(--spring),translate .8s var(--spring)}
+.depth-reveal.depth-in{clip-path:none}
+.about .about-visual{transition:none}
+#process,#pricing,#reviews,#faq{content-visibility:auto;contain-intrinsic-size:auto 900px}
+.reveal,.depth-reveal,.project-card,.hero-reel,.intro-copy{backface-visibility:hidden}
+
+.media-slot.has-video .preview-hover,.media-slot.has-video .preview-scrub{display:none}
+.media-slot.has-video .slot-meta,.media-slot.has-video .preview-tag{z-index:3}
+.media-slot.is-playing .slot-meta,.media-slot.is-playing .preview-tag,.media-slot.is-playing .slot-play{opacity:0;pointer-events:none}
+.media-slot.has-video.is-playing{box-shadow:none}
+.media-slot.has-video .slot-play{z-index:3}

@@ -1,0 +1,520 @@
+[
+  {
+    "key": "top-1",
+    "group": "top",
+    "label": "Tanzib. Your personal video editor.",
+    "value": "Tanzib. Your personal video editor.",
+    "tag": "p"
+  },
+  {
+    "key": "top-2",
+    "group": "top",
+    "label": "Hero headline (one line per row)",
+    "value": "Your next video.\nWorth every\nsecond.",
+    "tag": "h1"
+  },
+  {
+    "key": "top-3",
+    "group": "top",
+    "label": "“The pacing. The sound. The little details. This is exactly the f",
+    "value": "“The pacing. The sound. The little details.\nThis is exactly the feeling I wanted.”",
+    "tag": "p"
+  },
+  {
+    "key": "general-1",
+    "group": "general",
+    "label": "Good footage deserves a good edit.",
+    "value": "Good footage deserves a good edit.",
+    "tag": "p"
+  },
+  {
+    "key": "about-1",
+    "group": "about",
+    "label": "A little about me",
+    "value": "A little about me",
+    "tag": "p"
+  },
+  {
+    "key": "about-2",
+    "group": "about",
+    "label": "One editor. Your creative partner.",
+    "value": "One editor.\nYour creative\npartner.",
+    "tag": "h2"
+  },
+  {
+    "key": "about-3",
+    "group": "about",
+    "label": "Hey, I’m Tanzib. I bring your footage together with story, rhythm",
+    "value": "Hey, I’m Tanzib. I bring your footage together with story, rhythm, and a good eye for detail.",
+    "tag": "p"
+  },
+  {
+    "key": "about-4",
+    "group": "about",
+    "label": "Whether it’s a scroll-stopping reel or a longer story, I take the",
+    "value": "Whether it’s a scroll-stopping reel or a longer story, I take the time to understand what you want it to feel like. Then I get to work.",
+    "tag": "p"
+  },
+  {
+    "key": "work-1",
+    "group": "work",
+    "label": "Selected work",
+    "value": "Selected work",
+    "tag": "p"
+  },
+  {
+    "key": "work-2",
+    "group": "work",
+    "label": "The work does the talking.",
+    "value": "The work does the talking.",
+    "tag": "h2"
+  },
+  {
+    "key": "work-3",
+    "group": "work",
+    "label": "Reels with a hook. Stories with a rhythm. Every frame considered.",
+    "value": "Reels with a hook. Stories with a rhythm. Every frame considered.\nAnimated sample previews. Your own videos go here.",
+    "tag": "p"
+  },
+  {
+    "key": "work-4",
+    "group": "work",
+    "label": "Everything",
+    "value": "Everything",
+    "tag": "span"
+  },
+  {
+    "key": "work-5",
+    "group": "work",
+    "label": "Reels & shorts",
+    "value": "Reels & shorts",
+    "tag": "span"
+  },
+  {
+    "key": "work-6",
+    "group": "work",
+    "label": "YouTube edits",
+    "value": "YouTube edits",
+    "tag": "span"
+  },
+  {
+    "key": "work-7",
+    "group": "work",
+    "label": "Motion graphics",
+    "value": "Motion graphics",
+    "tag": "span"
+  },
+  {
+    "key": "work-8",
+    "group": "work",
+    "label": "Thumbnails",
+    "value": "Thumbnails",
+    "tag": "span"
+  },
+  {
+    "key": "work-9",
+    "group": "work",
+    "label": "Got a reference you love?Let’s make something that feels like you",
+    "value": "Got a reference you love?Let’s make something that feels like you.",
+    "tag": "p"
+  },
+  {
+    "key": "services-1",
+    "group": "services",
+    "label": "What I bring to the timeline",
+    "value": "What I bring to the timeline",
+    "tag": "p"
+  },
+  {
+    "key": "services-2",
+    "group": "services",
+    "label": "The details make the difference.",
+    "value": "The details\nmake the\ndifference.",
+    "tag": "h2"
+  },
+  {
+    "key": "services-3",
+    "group": "services",
+    "label": "A strong edit feels effortless. A lot of thought goes into making",
+    "value": "A strong edit feels effortless.\nA lot of thought goes into making it that way.",
+    "tag": "p"
+  },
+  {
+    "key": "services-4",
+    "group": "services",
+    "label": "Story comes first",
+    "value": "Story comes first",
+    "tag": "h3"
+  },
+  {
+    "key": "services-5",
+    "group": "services",
+    "label": "Clean structure, purposeful cuts, and pacing that lets the story ",
+    "value": "Clean structure, purposeful cuts, and pacing that lets the story breathe.",
+    "tag": "p"
+  },
+  {
+    "key": "services-6",
+    "group": "services",
+    "label": "You can feel the sound",
+    "value": "You can feel the sound",
+    "tag": "h3"
+  },
+  {
+    "key": "services-7",
+    "group": "services",
+    "label": "Music, subtle effects, and the right beat to bring every moment t",
+    "value": "Music, subtle effects, and the right beat to bring every moment together.",
+    "tag": "p"
+  },
+  {
+    "key": "services-8",
+    "group": "services",
+    "label": "Made for your style",
+    "value": "Made for your style",
+    "tag": "h3"
+  },
+  {
+    "key": "services-9",
+    "group": "services",
+    "label": "Captions, color, and motion that feel like you, across every plat",
+    "value": "Captions, color, and motion that feel like you, across every platform.",
+    "tag": "p"
+  },
+  {
+    "key": "services-10",
+    "group": "services",
+    "label": "A real collaboration",
+    "value": "A real collaboration",
+    "tag": "h3"
+  },
+  {
+    "key": "services-11",
+    "group": "services",
+    "label": "Direct communication, thoughtful feedback, and an edit we’re both",
+    "value": "Direct communication, thoughtful feedback, and an edit we’re both proud of.",
+    "tag": "p"
+  },
+  {
+    "key": "process-1",
+    "group": "process",
+    "label": "How I work",
+    "value": "How I work",
+    "tag": "p"
+  },
+  {
+    "key": "process-2",
+    "group": "process",
+    "label": "From raw footage to the final feeling.",
+    "value": "From raw footage\nto the final feeling.",
+    "tag": "h2"
+  },
+  {
+    "key": "process-3",
+    "group": "process",
+    "label": "A simple process. You’re part of it from the first frame.",
+    "value": "A simple process.\nYou’re part of it from the first frame.",
+    "tag": "p"
+  },
+  {
+    "key": "process-4",
+    "group": "process",
+    "label": "Here’s the footage. Let’s make it feel a little more cinematic ✨",
+    "value": "Here’s the footage. Let’s make it feel a little more cinematic ✨",
+    "tag": "p"
+  },
+  {
+    "key": "process-5",
+    "group": "process",
+    "label": "Got it! I’ve got a few ideas for the opening. Let’s do this.",
+    "value": "Got it! I’ve got a few ideas for the opening. Let’s do this.",
+    "tag": "p"
+  },
+  {
+    "key": "process-6",
+    "group": "process",
+    "label": "Share the vision",
+    "value": "Share the vision",
+    "tag": "h3"
+  },
+  {
+    "key": "process-7",
+    "group": "process",
+    "label": "Send your footage, a quick brief, and a reference or two. Tell me",
+    "value": "Send your footage, a quick brief, and a reference or two. Tell me what you want people to feel.",
+    "tag": "p"
+  },
+  {
+    "key": "process-8",
+    "group": "process",
+    "label": "I find the story",
+    "value": "I find the story",
+    "tag": "h3"
+  },
+  {
+    "key": "process-9",
+    "group": "process",
+    "label": "The hook, the rhythm, the sound, the finishing touches. I bring e",
+    "value": "The hook, the rhythm, the sound, the finishing touches. I bring everything together around your idea.",
+    "tag": "p"
+  },
+  {
+    "key": "process-10",
+    "group": "process",
+    "label": "00:12 Love this. Could we hold this shot a little longer?",
+    "value": "00:12 Love this. Could we hold this shot a little longer?",
+    "tag": "p"
+  },
+  {
+    "key": "process-11",
+    "group": "process",
+    "label": "Make it yours",
+    "value": "Make it yours",
+    "tag": "h3"
+  },
+  {
+    "key": "process-12",
+    "group": "process",
+    "label": "Watch the first cut and leave your notes. I refine the details un",
+    "value": "Watch the first cut and leave your notes. I refine the details until the edit feels just right.",
+    "tag": "p"
+  },
+  {
+    "key": "process-13",
+    "group": "process",
+    "label": "Good to go. Let’s make the next one.",
+    "value": "Good to go. Let’s make the next one.",
+    "tag": "p"
+  },
+  {
+    "key": "process-14",
+    "group": "process",
+    "label": "Press publish",
+    "value": "Press publish",
+    "tag": "h3"
+  },
+  {
+    "key": "process-15",
+    "group": "process",
+    "label": "Your final video, ready for its platform. Clean exports, organize",
+    "value": "Your final video, ready for its platform. Clean exports, organized files, and a story ready to be seen.",
+    "tag": "p"
+  },
+  {
+    "key": "pricing-1",
+    "group": "pricing",
+    "label": "Simple, flexible pricing",
+    "value": "Simple, flexible pricing",
+    "tag": "p"
+  },
+  {
+    "key": "pricing-2",
+    "group": "pricing",
+    "label": "An edit for every idea.",
+    "value": "An edit for\nevery idea.",
+    "tag": "h2"
+  },
+  {
+    "key": "pricing-3",
+    "group": "pricing",
+    "label": "One video or a whole content calendar. Sample pricing for this de",
+    "value": "One video or a whole content calendar.\nSample pricing for this design preview.",
+    "tag": "p"
+  },
+  {
+    "key": "pricing-4",
+    "group": "pricing",
+    "label": "Engaging edit",
+    "value": "Engaging edit",
+    "tag": "p"
+  },
+  {
+    "key": "pricing-5",
+    "group": "pricing",
+    "label": "Purposeful cuts & B-roll",
+    "value": "Purposeful cuts & B-roll",
+    "tag": "li"
+  },
+  {
+    "key": "pricing-6",
+    "group": "pricing",
+    "label": "Styled captions & zooms",
+    "value": "Styled captions & zooms",
+    "tag": "li"
+  },
+  {
+    "key": "pricing-7",
+    "group": "pricing",
+    "label": "Music & sound design",
+    "value": "Music & sound design",
+    "tag": "li"
+  },
+  {
+    "key": "pricing-8",
+    "group": "pricing",
+    "label": "Platform-ready export",
+    "value": "Platform-ready export",
+    "tag": "li"
+  },
+  {
+    "key": "pricing-9",
+    "group": "pricing",
+    "label": "A story worth staying for",
+    "value": "A story worth staying for",
+    "tag": "p"
+  },
+  {
+    "key": "pricing-10",
+    "group": "pricing",
+    "label": "Structure & retention pacing",
+    "value": "Structure & retention pacing",
+    "tag": "li"
+  },
+  {
+    "key": "pricing-11",
+    "group": "pricing",
+    "label": "B-roll & motion graphics",
+    "value": "B-roll & motion graphics",
+    "tag": "li"
+  },
+  {
+    "key": "pricing-12",
+    "group": "pricing",
+    "label": "Sound & color finishing",
+    "value": "Sound & color finishing",
+    "tag": "li"
+  },
+  {
+    "key": "pricing-13",
+    "group": "pricing",
+    "label": "A thoughtful review process",
+    "value": "A thoughtful review process",
+    "tag": "li"
+  },
+  {
+    "key": "pricing-14",
+    "group": "pricing",
+    "label": "Make the first impression count",
+    "value": "Make the first impression count",
+    "tag": "p"
+  },
+  {
+    "key": "pricing-15",
+    "group": "pricing",
+    "label": "A clear, attention-grabbing idea",
+    "value": "A clear, attention-grabbing idea",
+    "tag": "li"
+  },
+  {
+    "key": "pricing-16",
+    "group": "pricing",
+    "label": "Typography with personality",
+    "value": "Typography with personality",
+    "tag": "li"
+  },
+  {
+    "key": "pricing-17",
+    "group": "pricing",
+    "label": "Color that stands out",
+    "value": "Color that stands out",
+    "tag": "li"
+  },
+  {
+    "key": "pricing-18",
+    "group": "pricing",
+    "label": "Ready-to-upload final files",
+    "value": "Ready-to-upload final files",
+    "tag": "li"
+  },
+  {
+    "key": "pricing-19",
+    "group": "pricing",
+    "label": "Build your own bundle.",
+    "value": "Build your own bundle.",
+    "tag": "h3"
+  },
+  {
+    "key": "pricing-20",
+    "group": "pricing",
+    "label": "Mix the formats you need. Get a quick starting point.",
+    "value": "Mix the formats you need.\nGet a quick starting point.",
+    "tag": "p"
+  },
+  {
+    "key": "pricing-21",
+    "group": "pricing",
+    "label": "A starting point. Every project is a little different.",
+    "value": "A starting point.\nEvery project is a little different.",
+    "tag": "p"
+  },
+  {
+    "key": "reviews-1",
+    "group": "reviews",
+    "label": "Good edits. Better conversations.",
+    "value": "Good edits. Better conversations.",
+    "tag": "p"
+  },
+  {
+    "key": "reviews-2",
+    "group": "reviews",
+    "label": "Straight from the inbox.",
+    "value": "Straight from the inbox.",
+    "tag": "h2"
+  },
+  {
+    "key": "reviews-3",
+    "group": "reviews",
+    "label": "The kind of messages every editor wants to open. Sample conversat",
+    "value": "The kind of messages every editor wants to open.\nSample conversations for the portfolio preview.",
+    "tag": "p"
+  },
+  {
+    "key": "faq-1",
+    "group": "faq",
+    "label": "A few things you might ask",
+    "value": "A few things you might ask",
+    "tag": "p"
+  },
+  {
+    "key": "faq-2",
+    "group": "faq",
+    "label": "Good questions. Honest answers.",
+    "value": "Good questions.\nHonest answers.",
+    "tag": "h2"
+  },
+  {
+    "key": "contact-1",
+    "group": "contact",
+    "label": "Available for your next idea",
+    "value": "Available for your next idea",
+    "tag": "p"
+  },
+  {
+    "key": "contact-2",
+    "group": "contact",
+    "label": "Let’s make your next best video.",
+    "value": "Let’s make\nyour next\nbest video.",
+    "tag": "h2"
+  },
+  {
+    "key": "contact-3",
+    "group": "contact",
+    "label": "Got an idea, a folder full of footage, or a video that needs a fr",
+    "value": "Got an idea, a folder full of footage,\nor a video that needs a fresh pair of eyes?",
+    "tag": "p"
+  },
+  {
+    "key": "contact-4",
+    "group": "contact",
+    "label": "Your next video starts right here.",
+    "value": "Your next video\nstarts right here.",
+    "tag": "h3"
+  },
+  {
+    "key": "contact-5",
+    "group": "contact",
+    "label": "30 minutes on Google Meet. Bring your ideas. I’ll bring mine.",
+    "value": "30 minutes on Google Meet.\nBring your ideas. I’ll bring mine.",
+    "tag": "p"
+  }
+]

@@ -1,0 +1,8 @@
+node_modules/
+.netlify
+# old design versions, kept on the drive only
+backups/
+# stale build output; the live build goes to deploy/dist
+/dist/
+.DS_Store
+._*

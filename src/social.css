@@ -1,0 +1,77 @@
+/* Brand paths from Simple Icons. Keep the marks intact and color them with masks. */
+.social-logo{display:inline-block;width:24px;height:24px;flex:none;background:currentColor;mask:var(--social-mask) center/contain no-repeat;-webkit-mask:var(--social-mask) center/contain no-repeat}
+.social-facebook{--social-mask:url('assets/social/facebook.svg');--brand-color:#1877f2;--brand-tint:#edf4ff}
+.social-instagram{--social-mask:url('assets/social/instagram.svg');--brand-color:#c13584;--brand-tint:#fff0f6}
+.social-x{--social-mask:url('assets/social/x.svg');--brand-color:#17151b;--brand-tint:#f1f0f3}
+.social-whatsapp,.whatsapp-logo{--social-mask:url('assets/social/whatsapp.svg')}
+.booking-options{display:inline-flex;flex-direction:column;align-items:flex-start;gap:9px;flex:none;max-width:100%}
+.whatsapp-alternative{display:inline-flex;align-items:center;gap:5px;color:#366b49;font-size:11px;font-weight:650;line-height:1.5;white-space:nowrap;min-height:25px;border-radius:8px;transition:color .2s}
+.whatsapp-alternative .contact-or{color:#77707f;font-weight:500;margin-right:2px}
+.whatsapp-alternative .social-logo{width:15px;height:15px;background:#2a9460}
+.whatsapp-alternative:hover{color:#17743f;text-decoration:underline;text-underline-offset:3px}
+.header-booking-options{align-items:center;gap:3px}
+.header-booking-options .whatsapp-alternative{font-size:9px;min-height:19px}
+.header-booking-options .social-logo{width:12px;height:12px}
+.hero-actions{align-items:flex-start}.hero-actions>.text-link{padding-top:15px}
+.work-callout>.booking-options{align-items:center}
+.booking-card>.booking-options{width:100%;align-items:center;gap:8px}
+.booking-card .booking-options>.button{width:100%;font-size:12px}
+.contact-actions{align-items:flex-start}
+.contact-actions>.text-link{padding-top:15px}
+.contact-main .whatsapp-alternative{color:#fff}
+.contact-main .whatsapp-alternative .social-logo{background:#c5f5ac}
+.contact-main .contact-or{color:#e2d3fb}
+.calc-total>.booking-options{align-items:flex-start}
+.price-card>.booking-options{margin-top:auto}
+.footer-top .booking-options{gap:4px}
+.footer-top .whatsapp-alternative{font-size:10px}
+.mobile-nav .booking-options{display:flex;align-items:flex-start;gap:0}
+.mobile-nav .whatsapp-alternative{padding:2px 10px 12px;font-size:12px}
+
+.contact-launcher{position:fixed;right:max(26px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom));z-index:28;isolation:isolate}
+.social-toggle{display:grid;place-items:center;position:relative;width:62px;height:62px;padding:0;border:1px solid #a083ff80;border-radius:50%;color:#fff;background:linear-gradient(145deg,#9265fc,#7037ee 55%,#5724c9);box-shadow:inset 0 1px 2px #ffffff63,0 7px 25px #5b2da63d,0 1px 4px #4c1b692e;transition:transform .35s var(--ease),box-shadow .25s}
+.social-toggle:hover{transform:translateY(-3px) rotate(-5deg);box-shadow:inset 0 1px 2px #ffffff63,0 10px 28px #5b2da652}
+.social-toggle:active{transform:scale(.93)}
+.social-toggle-face{width:31px;height:31px;transform:translateY(-1px);transition:transform .35s,opacity .2s}
+.social-toggle-close{position:absolute;width:23px;height:23px;opacity:0;transform:rotate(-90deg) scale(.5);transition:transform .4s var(--ease),opacity .2s}
+.social-online{position:absolute;right:1px;bottom:3px;width:12px;height:12px;border:3px solid var(--paper);border-radius:50%;background:#a8dd79;box-shadow:0 1px 3px #1b37251a}
+.is-open .social-toggle-face{opacity:0;transform:rotate(90deg) scale(.5)}
+.is-open .social-toggle-close{opacity:1;transform:rotate(0) scale(1)}
+.is-open .social-toggle:hover{transform:translateY(-2px)}
+.social-menu{position:absolute;right:0;bottom:80px;width:294px;padding:21px;background:#fffffff7;backdrop-filter:blur(18px);border:1px solid #e7def3;border-radius:25px;box-shadow:0 18px 60px #28123f24,0 4px 12px #30164c0a;transform-origin:calc(100% - 30px) calc(100% + 40px);animation:contact-menu-in .5s var(--ease) both}
+.social-menu:after{content:'';position:absolute;right:24px;bottom:-7px;width:13px;height:13px;background:#fff;border-right:1px solid #e7def3;border-bottom:1px solid #e7def3;transform:rotate(45deg);border-radius:0 0 3px 0}
+.social-menu-heading{display:flex;gap:10px;align-items:center;margin-bottom:22px}
+.social-avatar{display:grid;place-items:center;width:40px;height:40px;border-radius:14px;color:#6834d5;background:#f0e8ff;border:1px solid #e8dbfb;box-shadow:inset 0 1px 0 #fff;font-size:29px;line-height:1;font-weight:800;letter-spacing:-.14em;padding-right:3px;transform:rotate(-7deg)}
+.social-menu-heading h2{font-size:23px;line-height:1.12;letter-spacing:-.055em;color:#30223e;font-weight:800}
+.social-menu-heading p{font-size:10px;margin-top:4px;color:#8a7b98;line-height:1.4}
+.social-spark{font-size:25px;margin-left:auto;color:#b69bec;transform:rotate(10deg)}
+.social-platforms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:15px}
+.social-platform{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:13px 3px 11px;border-radius:16px;background:var(--brand-tint);color:var(--brand-color);border:1px solid #ffffff;box-shadow:0 1px 3px #4d2f6410;font-size:9px;font-weight:650;line-height:1.3;transition:transform .35s var(--ease),box-shadow .25s;animation:contact-item-in .5s var(--ease) both}
+.social-platform .social-logo{width:23px;height:23px}
+.social-platform:nth-child(2){animation-delay:.035s}
+.social-platform:nth-child(3){animation-delay:.07s}
+.social-platform.social-instagram .social-logo{background:linear-gradient(35deg,#fcb045 8%,#dd2a7b 48%,#8134af 80%,#515bd4)}
+.social-platform:hover{transform:translateY(-4px);box-shadow:0 5px 12px #4d2f6416}
+.social-action{display:flex;align-items:center;gap:11px;width:100%;padding:13px;border-radius:15px;font-size:12px;line-height:1.4;border:1px solid transparent;transition:transform .3s var(--ease),background .25s;animation:contact-item-in .5s var(--ease) both}
+.social-action strong{display:block;font-weight:750;font-size:12px;letter-spacing:-.02em}
+.social-action small{display:block;font-size:9px;margin-top:3px;font-weight:500;letter-spacing:0}
+.social-action>.icon{margin-left:auto;width:15px;height:15px;opacity:.75}
+.social-action:hover{transform:translateX(-2px)}
+.social-whatsapp{color:#256b47;background:#edf8f0;border-color:#dcefe2;animation-delay:.1s}
+.social-whatsapp small{color:#649178}
+.social-whatsapp .social-logo{width:23px;height:23px;color:#21985b}
+.social-whatsapp:hover{background:#e1f3e7}
+.social-call{margin-top:9px;color:#fff;background:linear-gradient(135deg,#8b57f5,#6833dc);box-shadow:inset 0 1px 0 #ffffff35,0 4px 10px #6330ba1b;animation-delay:.135s}
+.social-call small{color:#ebe0ff}
+.social-call:hover{background:#6a34e5}
+.social-calendar{width:25px;height:25px;flex:none}
+.social-menu-note{display:flex;justify-content:center;align-items:center;gap:5px;font-size:8px;letter-spacing:-.015em;color:#796a85;margin-top:17px;line-height:1.5;white-space:nowrap}
+.social-menu-note .status-dot{width:4px;height:4px;background:#9bc47e}
+@keyframes contact-menu-in{from{opacity:0;transform:translateY(12px) rotate(3deg) scale(.91)}to{opacity:1;transform:none}}
+@keyframes contact-item-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@media(max-width:1100px) and (min-width:901px){.header-inner{gap:22px}.header-booking-options .header-cta{font-size:11px;padding:12px 16px}}
+@media(max-width:900px){.header-booking-options{margin-left:auto}.header-booking-options .header-cta{margin-left:0}}
+@media(min-width:641px) and (max-width:900px){.calc-total>.booking-options{grid-column:2;grid-row:2}}
+@media(max-width:640px){.header-booking-options{gap:0}.header-booking-options .header-cta{font-size:10px;padding:10px 12px;gap:7px}.header-booking-options .whatsapp-alternative{font-size:8px;min-height:17px;gap:4px}.header-booking-options .social-logo{width:10px;height:10px}.header-inner{gap:12px}.hero-actions{gap:19px}.hero-actions>.text-link{padding-top:14px}.hero-actions .booking-options{gap:6px}.whatsapp-alternative{font-size:10px}.whatsapp-alternative .social-logo{width:14px;height:14px}.work-callout>.booking-options{align-items:flex-start}.contact-actions{gap:18px}.contact-actions .whatsapp-alternative{font-size:10px}.booking-card .booking-options>.button{font-size:12px}.footer-top .whatsapp-alternative{font-size:9px}.contact-launcher{right:max(17px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom))}.social-toggle{width:57px;height:57px}.social-toggle-face{width:29px;height:29px}.social-menu{width:min(290px,calc(100vw - 34px));bottom:74px;padding:20px;border-radius:24px}.social-menu-heading{margin-bottom:20px}.social-platform{min-height:73px}.social-action{min-height:57px}}
+@media(max-height:530px){.social-menu{max-height:calc(100dvh - 110px);overflow-y:auto}.social-menu:after{display:none}}
+@media(prefers-reduced-motion:reduce){.social-menu,.social-platform,.social-action{animation:none}.social-toggle,.social-toggle-face,.social-toggle-close{transition:none}}
