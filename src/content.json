@@ -1,28 +1,23 @@
 {
   "name": "Tanzib",
-  "email": "hello@tanzib.example",
-  "intro": "I’m Tanzib. I turn your footage into sharp, story-driven videos that feel as good as they look. Reels, YouTube, motion — from the first hook to the last frame.",
+  "email": "",
   "facebookUrl": "https://www.facebook.com/iamtanzib",
   "instagramUrl": "https://www.instagram.com/iamtanzib/",
   "xUrl": "https://x.com/iamtanzib",
   "whatsappUrl": "https://api.whatsapp.com/send?phone=8801522111647&text=Hey%2C%20are%20you%20available%20for%20a%20project%20right%20now%3F",
   "bookingUrl": "https://calendly.com/tanzibhere/video-project-call",
-  "showreelUrl": "",
-  "showreelPoster": "",
-  "galleryTitle": "Every cut. Every kind of story.",
   "projects": [
     {
       "id": "5280-ad",
       "title": "Basement finishing ad",
       "client": "5280 Basements",
       "category": "short",
-      "type": "Paid social ad",
+      "type": "Paid ad",
       "duration": "0:51",
-      "scene": "editorial",
-      "color": "orange",
-      "videoUrl": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/5280-ad/full.mp4",
-      "preview": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/5280-ad/preview.mp4?v=2",
-      "poster": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/5280-ad/poster.webp?v=2",
+      "videoUrl": "/v/portfolio/5280-ad/hd.mp4",
+      "videoSd": "/v/portfolio/5280-ad/sd.mp4",
+      "preview": "/v/portfolio/5280-ad/loop.mp4",
+      "poster": "/v/portfolio/5280-ad/cover.webp",
       "visible": true
     },
     {
@@ -30,13 +25,12 @@
       "title": "The lowest rate isn’t always the best deal",
       "client": "Advice First Financial",
       "category": "short",
-      "type": "Finance explainer reel",
+      "type": "Explainer reel",
       "duration": "0:52",
-      "scene": "editorial",
-      "color": "green",
-      "videoUrl": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/aff-mortgage/full.mp4",
-      "preview": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/aff-mortgage/preview.mp4?v=2",
-      "poster": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/aff-mortgage/poster.webp?v=2",
+      "videoUrl": "/v/portfolio/aff-mortgage/hd.mp4",
+      "videoSd": "/v/portfolio/aff-mortgage/sd.mp4",
+      "preview": "/v/portfolio/aff-mortgage/loop.mp4",
+      "poster": "/v/portfolio/aff-mortgage/cover.webp",
       "visible": true
     },
     {
@@ -44,13 +38,12 @@
       "title": "Detailer OS product reel",
       "client": "Detailer OS",
       "category": "short",
-      "type": "SaaS promo reel",
+      "type": "Product promo",
       "duration": "0:37",
-      "scene": "editorial",
-      "color": "violet",
-      "videoUrl": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/aritro-detailer-os/full.mp4",
-      "preview": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/aritro-detailer-os/preview.mp4?v=2",
-      "poster": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/aritro-detailer-os/poster.webp?v=2",
+      "videoUrl": "/v/portfolio/aritro-detailer-os/hd.mp4",
+      "videoSd": "/v/portfolio/aritro-detailer-os/sd.mp4",
+      "preview": "/v/portfolio/aritro-detailer-os/loop.mp4",
+      "poster": "/v/portfolio/aritro-detailer-os/cover.webp",
       "visible": true
     },
     {
@@ -58,13 +51,12 @@
       "title": "Stress Free Homes",
       "client": "Stress Free Homes",
       "category": "short",
-      "type": "Real estate reel",
+      "type": "Real estate",
       "duration": "0:45",
-      "scene": "editorial",
-      "color": "blue",
-      "videoUrl": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/joy-stress-free-homes/full.mp4",
-      "preview": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/joy-stress-free-homes/preview.mp4?v=2",
-      "poster": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/joy-stress-free-homes/poster.webp?v=2",
+      "videoUrl": "/v/portfolio/joy-stress-free-homes/hd.mp4",
+      "videoSd": "/v/portfolio/joy-stress-free-homes/sd.mp4",
+      "preview": "/v/portfolio/joy-stress-free-homes/loop.mp4",
+      "poster": "/v/portfolio/joy-stress-free-homes/cover.webp",
       "visible": true
     },
     {
@@ -72,13 +64,12 @@
       "title": "Parekh Eminence",
       "client": "Parekh Eminence",
       "category": "short",
-      "type": "Real estate reel",
+      "type": "Real estate",
       "duration": "0:32",
-      "scene": "editorial",
-      "color": "rose",
-      "videoUrl": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/joy-parekh/full.mp4",
-      "preview": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/joy-parekh/preview.mp4?v=2",
-      "poster": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/joy-parekh/poster.webp?v=2",
+      "videoUrl": "/v/portfolio/joy-parekh/hd.mp4",
+      "videoSd": "/v/portfolio/joy-parekh/sd.mp4",
+      "preview": "/v/portfolio/joy-parekh/loop.mp4",
+      "poster": "/v/portfolio/joy-parekh/cover.webp",
       "visible": true
     },
     {
@@ -86,13 +77,12 @@
       "title": "Vikhroli project tour",
       "client": "Real estate, Mumbai",
       "category": "short",
-      "type": "Real estate reel",
+      "type": "Real estate",
       "duration": "0:47",
-      "scene": "editorial",
-      "color": "orange",
-      "videoUrl": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/joy-vikhroli/full.mp4",
-      "preview": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/joy-vikhroli/preview.mp4?v=2",
-      "poster": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/joy-vikhroli/poster.webp?v=2",
+      "videoUrl": "/v/portfolio/joy-vikhroli/hd.mp4",
+      "videoSd": "/v/portfolio/joy-vikhroli/sd.mp4",
+      "preview": "/v/portfolio/joy-vikhroli/loop.mp4",
+      "poster": "/v/portfolio/joy-vikhroli/cover.webp",
       "visible": true
     },
     {
@@ -102,11 +92,10 @@
       "category": "long",
       "type": "YouTube video",
       "duration": "6:05",
-      "scene": "editorial",
-      "color": "violet",
-      "videoUrl": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/sachi-grok/full.mp4",
-      "preview": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/sachi-grok/preview.mp4?v=2",
-      "poster": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/sachi-grok/poster.webp?v=2",
+      "videoUrl": "/v/portfolio/sachi-grok/full.mp4",
+      "videoSd": "/v/portfolio/sachi-grok/sd.mp4",
+      "preview": "/v/portfolio/sachi-grok/loop.mp4",
+      "poster": "/v/portfolio/sachi-grok/cover.webp",
       "visible": true
     },
     {
@@ -116,11 +105,10 @@
       "category": "long",
       "type": "YouTube video",
       "duration": "1:53",
-      "scene": "editorial",
-      "color": "blue",
-      "videoUrl": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/caleb-youtube/full.mp4",
-      "preview": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/caleb-youtube/preview.mp4?v=2",
-      "poster": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/caleb-youtube/poster.webp?v=2",
+      "videoUrl": "/v/portfolio/caleb-youtube/hd.mp4",
+      "videoSd": "/v/portfolio/caleb-youtube/sd.mp4",
+      "preview": "/v/portfolio/caleb-youtube/loop.mp4",
+      "poster": "/v/portfolio/caleb-youtube/cover.webp",
       "visible": true
     },
     {
@@ -130,11 +118,10 @@
       "category": "long",
       "type": "VSL",
       "duration": "0:46",
-      "scene": "editorial",
-      "color": "orange",
-      "videoUrl": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/noel-vsl/full.mp4",
-      "preview": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/noel-vsl/preview.mp4?v=2",
-      "poster": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/noel-vsl/poster.webp?v=2",
+      "videoUrl": "/v/portfolio/noel-vsl/hd.mp4",
+      "videoSd": "/v/portfolio/noel-vsl/sd.mp4",
+      "preview": "/v/portfolio/noel-vsl/loop.mp4",
+      "poster": "/v/portfolio/noel-vsl/cover.webp",
       "visible": true
     },
     {
@@ -144,11 +131,10 @@
       "category": "long",
       "type": "Testimonial",
       "duration": "0:30",
-      "scene": "editorial",
-      "color": "green",
-      "videoUrl": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/caleb-testimonial/full.mp4",
-      "preview": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/caleb-testimonial/preview.mp4?v=2",
-      "poster": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/caleb-testimonial/poster.webp?v=2",
+      "videoUrl": "/v/portfolio/caleb-testimonial/hd.mp4",
+      "videoSd": "/v/portfolio/caleb-testimonial/sd.mp4",
+      "preview": "/v/portfolio/caleb-testimonial/loop.mp4",
+      "poster": "/v/portfolio/caleb-testimonial/cover.webp",
       "visible": true
     },
     {
@@ -158,11 +144,10 @@
       "category": "long",
       "type": "YouTube video",
       "duration": "0:34",
-      "scene": "editorial",
-      "color": "rose",
-      "videoUrl": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/adi-blank-canvas/full.mp4",
-      "preview": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/adi-blank-canvas/preview.mp4?v=2",
-      "poster": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/adi-blank-canvas/poster.webp?v=2",
+      "videoUrl": "/v/portfolio/adi-blank-canvas/hd.mp4",
+      "videoSd": "/v/portfolio/adi-blank-canvas/sd.mp4",
+      "preview": "/v/portfolio/adi-blank-canvas/loop.mp4",
+      "poster": "/v/portfolio/adi-blank-canvas/cover.webp",
       "visible": true
     },
     {
@@ -172,11 +157,10 @@
       "category": "long",
       "type": "VSL",
       "duration": "0:22",
-      "scene": "editorial",
-      "color": "blue",
-      "videoUrl": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/ben-vsl/full.mp4",
-      "preview": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/ben-vsl/preview.mp4?v=2",
-      "poster": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/ben-vsl/poster.webp?v=2",
+      "videoUrl": "/v/portfolio/ben-vsl/hd.mp4",
+      "videoSd": "/v/portfolio/ben-vsl/sd.mp4",
+      "preview": "/v/portfolio/ben-vsl/loop.mp4",
+      "poster": "/v/portfolio/ben-vsl/cover.webp",
       "visible": true
     },
     {
@@ -184,27 +168,25 @@
       "title": "Munnawar, cold open",
       "client": "The Quest with Diksha",
       "category": "podcast",
-      "type": "Podcast cold open",
+      "type": "Cold open",
       "duration": "0:47",
-      "scene": "editorial",
-      "color": "violet",
-      "videoUrl": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/diksha-munnawar-cold-open/full.mp4",
-      "preview": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/diksha-munnawar-cold-open/preview.mp4?v=2",
-      "poster": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/diksha-munnawar-cold-open/poster.webp?v=2",
+      "videoUrl": "/v/portfolio/diksha-munnawar-cold-open/hd.mp4",
+      "videoSd": "/v/portfolio/diksha-munnawar-cold-open/sd.mp4",
+      "preview": "/v/portfolio/diksha-munnawar-cold-open/loop.mp4",
+      "poster": "/v/portfolio/diksha-munnawar-cold-open/cover.webp",
       "visible": true
     },
     {
       "id": "diksha-calvin-intro",
       "title": "Calvin, episode intro",
       "client": "The Quest with Diksha",
-      "category": "podcast",
+      "category": "intro",
       "type": "Podcast intro",
       "duration": "0:53",
-      "scene": "editorial",
-      "color": "blue",
-      "videoUrl": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/diksha-calvin-intro/full.mp4",
-      "preview": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/diksha-calvin-intro/preview.mp4?v=2",
-      "poster": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/diksha-calvin-intro/poster.webp?v=2",
+      "videoUrl": "/v/portfolio/diksha-calvin-intro/hd.mp4",
+      "videoSd": "/v/portfolio/diksha-calvin-intro/sd.mp4",
+      "preview": "/v/portfolio/diksha-calvin-intro/loop.mp4",
+      "poster": "/v/portfolio/diksha-calvin-intro/cover.webp",
       "visible": true
     },
     {
@@ -212,13 +194,12 @@
       "title": "Tushar, cold open",
       "client": "The Quest with Diksha",
       "category": "podcast",
-      "type": "Podcast cold open",
+      "type": "Cold open",
       "duration": "0:30",
-      "scene": "editorial",
-      "color": "orange",
-      "videoUrl": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/diksha-tushar-cold-open/full.mp4",
-      "preview": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/diksha-tushar-cold-open/preview.mp4?v=2",
-      "poster": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/diksha-tushar-cold-open/poster.webp?v=2",
+      "videoUrl": "/v/portfolio/diksha-tushar-cold-open/hd.mp4",
+      "videoSd": "/v/portfolio/diksha-tushar-cold-open/sd.mp4",
+      "preview": "/v/portfolio/diksha-tushar-cold-open/loop.mp4",
+      "poster": "/v/portfolio/diksha-tushar-cold-open/cover.webp",
       "visible": true
     },
     {
@@ -226,13 +207,12 @@
       "title": "Shawn, cold open",
       "client": "The Quest with Diksha",
       "category": "podcast",
-      "type": "Podcast cold open",
+      "type": "Cold open",
       "duration": "0:31",
-      "scene": "editorial",
-      "color": "green",
-      "videoUrl": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/diksha-shawn-cold-open/full.mp4",
-      "preview": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/diksha-shawn-cold-open/preview.mp4?v=2",
-      "poster": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/diksha-shawn-cold-open/poster.webp?v=2",
+      "videoUrl": "/v/portfolio/diksha-shawn-cold-open/hd.mp4",
+      "videoSd": "/v/portfolio/diksha-shawn-cold-open/sd.mp4",
+      "preview": "/v/portfolio/diksha-shawn-cold-open/loop.mp4",
+      "poster": "/v/portfolio/diksha-shawn-cold-open/cover.webp",
       "visible": true
     },
     {
@@ -240,41 +220,38 @@
       "title": "Nastia, cold open",
       "client": "The Quest with Diksha",
       "category": "podcast",
-      "type": "Podcast cold open",
+      "type": "Cold open",
       "duration": "0:23",
-      "scene": "editorial",
-      "color": "rose",
-      "videoUrl": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/diksha-nastia-cold-open/full.mp4",
-      "preview": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/diksha-nastia-cold-open/preview.mp4?v=2",
-      "poster": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/diksha-nastia-cold-open/poster.webp?v=2",
+      "videoUrl": "/v/portfolio/diksha-nastia-cold-open/hd.mp4",
+      "videoSd": "/v/portfolio/diksha-nastia-cold-open/sd.mp4",
+      "preview": "/v/portfolio/diksha-nastia-cold-open/loop.mp4",
+      "poster": "/v/portfolio/diksha-nastia-cold-open/cover.webp",
       "visible": true
     },
     {
       "id": "diksha-munnawar-intro",
       "title": "Munnawar, episode intro",
       "client": "The Quest with Diksha",
-      "category": "podcast",
+      "category": "intro",
       "type": "Podcast intro",
       "duration": "0:27",
-      "scene": "editorial",
-      "color": "violet",
-      "videoUrl": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/diksha-munnawar-intro/full.mp4",
-      "preview": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/diksha-munnawar-intro/preview.mp4?v=2",
-      "poster": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/diksha-munnawar-intro/poster.webp?v=2",
+      "videoUrl": "/v/portfolio/diksha-munnawar-intro/hd.mp4",
+      "videoSd": "/v/portfolio/diksha-munnawar-intro/sd.mp4",
+      "preview": "/v/portfolio/diksha-munnawar-intro/loop.mp4",
+      "poster": "/v/portfolio/diksha-munnawar-intro/cover.webp",
       "visible": true
     },
     {
       "id": "diksha-shawn-intro",
       "title": "Shawn, episode intro",
       "client": "The Quest with Diksha",
-      "category": "podcast",
+      "category": "intro",
       "type": "Podcast intro",
       "duration": "0:25",
-      "scene": "editorial",
-      "color": "blue",
-      "videoUrl": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/diksha-shawn-intro/full.mp4",
-      "preview": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/diksha-shawn-intro/preview.mp4?v=2",
-      "poster": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/diksha-shawn-intro/poster.webp?v=2",
+      "videoUrl": "/v/portfolio/diksha-shawn-intro/hd.mp4",
+      "videoSd": "/v/portfolio/diksha-shawn-intro/sd.mp4",
+      "preview": "/v/portfolio/diksha-shawn-intro/loop.mp4",
+      "poster": "/v/portfolio/diksha-shawn-intro/cover.webp",
       "visible": true
     },
     {
@@ -282,13 +259,12 @@
       "title": "Podcast cold open",
       "client": "Hamza",
       "category": "podcast",
-      "type": "Podcast cold open",
+      "type": "Cold open",
       "duration": "0:39",
-      "scene": "editorial",
-      "color": "orange",
-      "videoUrl": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/hamza-cold-open-1/full.mp4",
-      "preview": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/hamza-cold-open-1/preview.mp4?v=2",
-      "poster": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/hamza-cold-open-1/poster.webp?v=2",
+      "videoUrl": "/v/portfolio/hamza-cold-open-1/hd.mp4",
+      "videoSd": "/v/portfolio/hamza-cold-open-1/sd.mp4",
+      "preview": "/v/portfolio/hamza-cold-open-1/loop.mp4",
+      "poster": "/v/portfolio/hamza-cold-open-1/cover.webp",
       "visible": true
     },
     {
@@ -296,13 +272,12 @@
       "title": "Podcast cold open, part 2",
       "client": "Hamza",
       "category": "podcast",
-      "type": "Podcast cold open",
+      "type": "Cold open",
       "duration": "0:34",
-      "scene": "editorial",
-      "color": "green",
-      "videoUrl": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/hamza-cold-open-2/full.mp4",
-      "preview": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/hamza-cold-open-2/preview.mp4?v=2",
-      "poster": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/hamza-cold-open-2/poster.webp?v=2",
+      "videoUrl": "/v/portfolio/hamza-cold-open-2/hd.mp4",
+      "videoSd": "/v/portfolio/hamza-cold-open-2/sd.mp4",
+      "preview": "/v/portfolio/hamza-cold-open-2/loop.mp4",
+      "poster": "/v/portfolio/hamza-cold-open-2/cover.webp",
       "visible": true
     },
     {
@@ -310,13 +285,12 @@
       "title": "Episode 2 cold open",
       "client": "Priyanka",
       "category": "podcast",
-      "type": "Podcast cold open",
+      "type": "Cold open",
       "duration": "0:30",
-      "scene": "editorial",
-      "color": "rose",
-      "videoUrl": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/priyanka-wwm-ep2/full.mp4",
-      "preview": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/priyanka-wwm-ep2/preview.mp4?v=2",
-      "poster": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/portfolio/priyanka-wwm-ep2/poster.webp?v=2",
+      "videoUrl": "/v/portfolio/priyanka-wwm-ep2/hd.mp4",
+      "videoSd": "/v/portfolio/priyanka-wwm-ep2/sd.mp4",
+      "preview": "/v/portfolio/priyanka-wwm-ep2/loop.mp4",
+      "poster": "/v/portfolio/priyanka-wwm-ep2/cover.webp",
       "visible": true
     }
   ],
@@ -327,7 +301,6 @@
       "avatar": "assets/clients/aritro.jpg",
       "initials": "A",
       "platform": "Slack",
-      "time": "10:24",
       "color": "blue",
       "text": "Tanzib delivered exactly what my clients needed every time. Super fast, understands the brief instantly, and never made me follow up twice. Editing with him just works."
     },
@@ -337,7 +310,6 @@
       "avatar": "assets/clients/ashlee.jpg",
       "initials": "A",
       "platform": "WhatsApp",
-      "time": "14:08",
       "color": "rose",
       "text": "He takes my raw videos and turns them into something my audience actually wants to watch. Always on time and gets the vibe of what I’m going for."
     },
@@ -347,7 +319,6 @@
       "avatar": "assets/clients/elliot.jpg",
       "initials": "E",
       "platform": "Instagram",
-      "time": "18:42",
       "color": "orange",
       "text": "Tanzib edited my long-form videos with motion graphics, SFX, and music that actually feel professional. Everything flows smoothly, and it’s way easier for my audience to watch and engage."
     },
@@ -357,7 +328,6 @@
       "avatar": "assets/clients/rhys.jpg",
       "initials": "R",
       "platform": "WhatsApp",
-      "time": "09:16",
       "color": "green",
       "text": "He edits my talking-head videos perfectly, with clear subtitles and good flow. Never misses a deadline, which makes my content schedule stress-free."
     },
@@ -367,75 +337,57 @@
       "avatar": "assets/clients/ele.jpg",
       "initials": "E",
       "platform": "Slack",
-      "time": "16:32",
       "color": "violet",
       "text": "Sajib turned my short videos into clean, engaging edits with clear typography and smooth animations. Everything looks professional, and my content gets noticed more now."
     }
   ],
   "faq": [
     {
+      "question": "Who are you?",
+      "answer": "I’m Tanzib, a freelance video editor based in Bangladesh. I’ve delivered 500+ videos for 20+ clients, mostly short-form reels, YouTube videos and podcast content."
+    },
+    {
       "question": "What kind of videos do you edit?",
-      "answer": "Reels, Shorts, TikToks, YouTube videos, podcast clips, ads and VSLs. Something else in mind? Let’s talk about it."
+      "answer": "Reels, Shorts, TikToks, YouTube videos, podcast cold opens and intros, ads and VSLs. If it’s something else, message me and ask."
     },
     {
       "question": "How much does an edit cost?",
-      "answer": "It depends on the video and your budget. We agree on a price together on a short call, before I start."
+      "answer": "It depends on the length, the style and how much footage there is. Tell me your budget and I’ll tell you honestly what I can do for it. You get the price before I start."
     },
     {
       "question": "How do we get started?",
-      "answer": "Book a call or send a WhatsApp message. Share your footage and a reference, and we agree on the plan."
+      "answer": "Book a call or send me a WhatsApp message. Share your footage and one video you like the feel of, and we plan it from there."
     },
     {
       "question": "Can I give feedback on the edit?",
-      "answer": "Absolutely. The first cut starts the conversation. I work through your notes until the video feels like yours."
+      "answer": "Yes. You see a first cut before anything is final, and your notes shape the finished video."
     },
     {
       "question": "Can you match my existing style?",
-      "answer": "Yes. Share a few of your videos and I’ll match the pacing, captions and look."
+      "answer": "Yes. Send two or three of your videos and I’ll match the pacing, captions and look, so new videos sit right next to the old ones."
     },
     {
       "question": "Do you take on monthly work?",
-      "answer": "Yes. Single videos or a steady batch every month, planned around your content calendar and your budget."
+      "answer": "Yes. I can take a steady batch every week or month, planned around your posting schedule."
+    },
+    {
+      "question": "What time zone are you in?",
+      "answer": "Bangladesh (GMT+6). I reply every day between 8 AM and 3 AM my time, so clients in the US, UK and Australia usually hear back the same day."
     }
   ],
-  "pricing": {
-    "short": 30,
-    "long": 25,
-    "thumbnail": 20,
-    "currency": "USD",
-    "tiers": [
-      {
-        "name": "Clean",
-        "rate": 25
-      },
-      {
-        "name": "Engaging",
-        "rate": 30
-      },
-      {
-        "name": "Motion",
-        "rate": 50
-      },
-      {
-        "name": "3D",
-        "rate": 80
-      }
-    ]
-  },
   "seo": {
-    "title": "Tanzib — Independent Video Editor",
-    "description": "Tanzib’s personal video editing portfolio. Reels, YouTube edits, motion graphics, and stories worth watching.",
-    "image": ""
+    "title": "Tanzib | Video Editor for Reels, YouTube & Podcasts",
+    "description": "Tanzib is a freelance video editor from Bangladesh. Reels, YouTube videos, podcast cold opens, ads and VSLs for coaches, agencies and brands. 500+ videos delivered.",
+    "image": "",
+    "url": ""
   },
   "appearance": {
-    "accent": "#3268cc",
-    "background": "#f4f6fa",
+    "accent": "#1f6fff",
+    "background": "#f5f8ff",
     "font": "Manrope",
     "roundness": "soft",
     "spacing": "comfortable",
-    "motion": true,
-    "showSamples": true,
-    "analytics": true
+    "motion": true
   },
   "pet": {
     "enabled": true,
@@ -446,7 +398,7 @@
     "hint": "Need a price? I can help in 3 taps."
   },
   "booking": {
-    "preload": true,
+    "preload": false,
     "hours": "8 AM – 3 AM next day",
     "timezone": "Asia/Dhaka",
     "location": "Google Meet",
@@ -456,30 +408,68 @@
     "top": true,
     "about": true,
     "work": true,
-    "process": true,
-    "pricing": true,
+    "process": false,
+    "pricing": false,
     "reviews": true,
-    "faq": true,
+    "faq": false,
     "contact": true
   },
-  "copy": {
-    "top-1": "Tanzib. Your personal video editor.",
-    "top-2": "Your next video.\nWorth every\nsecond.",
-    "top-3": "“The pacing. The sound. The little details.\nThis is exactly the feeling I wanted.”",
-    "about-1": "A little about me",
-    "about-2": "One editor.\nYour creative\npartner.",
-    "about-3": "Hey, I’m Tanzib. I bring your footage together with story, rhythm, and a good eye for detail.",
-    "about-4": "Whether it’s a scroll-stopping reel or a longer story, I take the time to understand what you want it to feel like. Then I get to work.",
-    "faq-1": "A few things you might ask",
-    "faq-2": "Good questions.\nHonest answers.",
-    "contact-1": "Available for your next idea",
-    "contact-2": "Let’s make\nyour next\nbest video.",
-    "contact-3": "Got an idea, a folder full of footage,\nor a video that needs a fresh pair of eyes?",
-    "contact-4": "Your next video\nstarts right here.",
-    "contact-5": "30 minutes on Google Meet.\nBring your ideas. I’ll bring mine."
-  },
+  "copy": {},
   "labels": {
     "call": "Book a call",
     "whatsapp": "WhatsApp"
+  },
+  "categories": [
+    {
+      "id": "short",
+      "label": "Short-form"
+    },
+    {
+      "id": "long",
+      "label": "YouTube & VSL"
+    },
+    {
+      "id": "podcast",
+      "label": "Cold opens"
+    },
+    {
+      "id": "intro",
+      "label": "Podcast intros"
+    }
+  ],
+  "stats": [
+    {
+      "value": 500,
+      "suffix": "+",
+      "label": "Videos delivered"
+    },
+    {
+      "value": 20,
+      "suffix": "+",
+      "label": "Clients"
+    },
+    {
+      "value": 5,
+      "decimals": 1,
+      "suffix": "",
+      "label": "Client rating",
+      "stars": true
+    }
+  ],
+  "about": {
+    "jobTitle": "Freelance video editor",
+    "location": "Bangladesh",
+    "skills": [
+      "Short-form video editing",
+      "YouTube editing",
+      "Podcast editing",
+      "Motion graphics",
+      "Captions and subtitles",
+      "Sound design",
+      "Premiere Pro",
+      "After Effects",
+      "CapCut"
+    ],
+    "bio": "Tanzib is a freelance video editor based in Bangladesh, editing short-form reels, YouTube videos, podcast cold opens and intros, ads and VSLs for coaches, agencies and growing brands in the US, Ireland, India and other countries. More than 500 videos delivered for over 20 clients, with a focus on strong hooks, clean captions and pacing that holds attention."
   }
 }

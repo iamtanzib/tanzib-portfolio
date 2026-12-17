@@ -1,5 +1,5 @@
 /* Contact stays a contact button. Pip lives separately on the other side. */
-.contact-launcher .social-toggle{width:62px;height:62px;border:1px solid #a083ff80;background:linear-gradient(145deg,#9265fc,#7037ee 55%,#5724c9);box-shadow:inset 0 1px 2px #ffffff63,0 7px 25px #5b2da63d,0 1px 4px #4c1b692e}
+.contact-launcher .social-toggle{width:62px;height:62px;border:1px solid #a083ff80;background:linear-gradient(145deg,#9265fc,#1f6fff 55%,#5724c9);box-shadow:inset 0 1px 2px #ffffff63,0 7px 25px #5b2da63d,0 1px 4px #4c1b692e}
 .contact-launcher .social-toggle:hover{transform:translateY(-3px) rotate(-5deg)}
 .contact-launcher .social-menu{width:294px;padding:21px;bottom:80px;max-height:calc(100dvh - 116px);overflow:auto}
 .contact-launcher .social-menu:after{display:none}
@@ -33,7 +33,7 @@
 .studio-pet{position:fixed;left:max(24px,env(safe-area-inset-left));bottom:max(20px,env(safe-area-inset-bottom));z-index:27;--look-x:0px;--look-y:0px;isolation:isolate;view-transition-name:studio-pet}
 .studio-pet[hidden]{display:none}
 .pet-toggle{position:relative;display:grid;place-items:center;width:78px;height:90px;padding:0;border:0;background:none;touch-action:manipulation}
-.pip-body{position:relative;display:block;width:65px;height:59px;background:radial-gradient(circle at 30% 18%,#d3c0ff 0,#a77cf3 28%,#7744d2 64%,#5926ad 100%);border-radius:48% 48% 43% 43%;box-shadow:inset 2px 3px 5px #ffffff70,inset -5px -6px 8px #3f14704a,0 9px 16px #41246230;transform-origin:50% 90%;animation:pip-breathe 4.5s ease-in-out infinite;z-index:2}
+.pip-body{position:relative;display:block;width:65px;height:59px;background:radial-gradient(circle at 30% 18%,#cfe0ff 0,#6aa6ff 28%,#3b82ff 64%,#0b55e6 100%);border-radius:48% 48% 43% 43%;box-shadow:inset 2px 3px 5px #ffffff70,inset -5px -6px 8px #0a2f784a,0 9px 16px #0f2a5c30;transform-origin:50% 90%;animation:pip-breathe 4.5s ease-in-out infinite;z-index:2}
 .pip-shadow{position:absolute;left:18px;bottom:19px;width:43px;height:8px;background:#68408f29;filter:blur(3px);border-radius:50%;animation:pip-shadow 4.5s ease-in-out infinite}
 .pip-fin{position:absolute;top:-8px;left:18px;width:29px;height:13px;background:repeating-linear-gradient(130deg,#efe7ff 0 7px,#503276 7px 14px);border-radius:4px;transform:rotate(-13deg);box-shadow:1px 2px 4px #43256855}
 .pip-eyes{position:absolute;top:24px;left:18px;display:flex;gap:13px;transform:translate(var(--look-x),var(--look-y));transition:transform .16s ease-out}
@@ -55,7 +55,7 @@
 .pet-panel h2{font-size:27px;font-weight:800;letter-spacing:-.05em;line-height:1.15;color:#3c284d;max-width:240px;margin:0 0 11px}
 .pet-panel #pet-copy{font-size:12px;line-height:1.7;color:#897493;margin:0 0 20px;min-height:41px}
 #pet-actions{display:grid;gap:9px}.pet-primary,.pet-option{display:flex;align-items:center;justify-content:space-between;gap:10px;border-radius:12px;font-size:11px;font-weight:700;line-height:1.5;text-align:left;width:100%;padding:13px 14px;min-height:45px;border:1px solid #eadff6}
-.pet-primary{background:#7540d9;color:#fff;border-color:#7540d9;box-shadow:inset 0 1px 0 #fff3,0 3px 8px #62329a15}.pet-primary:hover{background:#6330c1}.pet-option{background:#faf7fd;color:#796089}.pet-option:hover{background:#f1e8fa}
+.pet-primary{background:#3b82ff;color:#fff;border-color:#3b82ff;box-shadow:inset 0 1px 0 #fff3,0 3px 8px #62329a15}.pet-primary:hover{background:#6330c1}.pet-option{background:#faf7fd;color:#796089}.pet-option:hover{background:#f1e8fa}
 .pet-option-grid,.pet-style-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pet-option-grid .pet-option{font-size:10px;padding:12px 10px;min-height:60px}.pet-style-grid .pet-option{min-height:62px;padding:12px;font-size:11px}
 .pet-panel-bottom{display:flex;justify-content:space-between;margin-top:20px;padding-top:13px;border-top:1px solid #f0eaf5}.pet-panel-bottom button,.pet-back,.pet-tour-nav button{padding:3px 0;border:0;background:none;font-size:10px;color:#9b87a7}.pet-panel-bottom button:first-child{color:#7d539c}.pet-panel-bottom button:hover,.pet-back:hover,.pet-tour-nav button:hover{color:#532c72}
 .pet-progress{display:flex;gap:5px;align-items:center;margin-bottom:5px}.pet-progress i{height:3px;flex:1;background:#eee5f5;border-radius:9px}.pet-progress i.done{background:#a37ae0}.pet-progress span{font-size:9px;color:#a494b0;margin-left:8px}

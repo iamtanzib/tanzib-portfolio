@@ -44,7 +44,7 @@
 
   // Section labels get an editorial index: (01), (02)…
   let n = 0;
-  $$('main > section').forEach(section => {
+  $$('main > section:not([hidden])').forEach(section => {
     const label = $('.eyebrow', section), h2 = $('h2', section);
     if (label && h2) label.dataset.lxIndex = `(${String(++n).padStart(2, '0')})`;
   });

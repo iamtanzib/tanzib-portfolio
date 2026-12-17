@@ -2,7 +2,7 @@
 :root{
   --lx-ink:#0f0e12;--lx-ink-soft:#2a2830;--lx-muted:#6b6872;
   --lx-hair:color-mix(in srgb,var(--lx-ink) 9%,transparent);
-  --lx-accent:var(--cms-accent,#3268cc);
+  --lx-accent:var(--cms-accent,#1f6fff);
   --lx-accent-soft:color-mix(in srgb,var(--lx-accent) 10%,white);--lx-accent-hi:color-mix(in srgb,var(--lx-accent) 62%,white);--lx-mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
   --lx-serif:'Instrument Serif','Iowan Old Style','Times New Roman',serif;
   --lx-ease:cubic-bezier(.16,1,.3,1);--lx-ease-io:cubic-bezier(.76,0,.24,1);

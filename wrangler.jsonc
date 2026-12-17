@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tanzib-portfolio",
+  "main": "worker/index.mjs",
+  "compatibility_date": "2026-10-15",
+  "assets": { "directory": "deploy/dist", "binding": "ASSETS" },
+  "r2_buckets": [{ "binding": "BUCKET", "bucket_name": "tanzib-videos" }],
+  "vars": {
+    // Files not in the bucket fall back to the public R2 address (local dev has an empty bucket).
+    "MEDIA_FALLBACK": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/",
+    // The canonical address: www and *.workers.dev redirect here.
+    "SITE_URL": "https://tanzibsajib.online"
+  },
+  // Routes, not custom domains: they sit on top of the existing proxied DNS records.
+  "routes": [
+    { "pattern": "tanzibsajib.online/*", "zone_name": "tanzibsajib.online" },
+    { "pattern": "www.tanzibsajib.online/*", "zone_name": "tanzibsajib.online" }
+  ],
+  // Routes switch workers.dev off by default; keep it so old links redirect.
+  "workers_dev": true,
+  "observability": { "enabled": true }
+}

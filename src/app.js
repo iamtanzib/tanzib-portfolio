@@ -13,23 +13,14 @@
   document.documentElement.classList.add('js');
   $$('svg.icon').forEach(svg => svg.setAttribute('aria-hidden', 'true'));
   $$('[data-name]').forEach(el => el.textContent = data.name);
-  $('#intro-copy').textContent = data.intro;
-  document.title = data.seo?.title || `${data.name} — Independent Video Editor`;
   $('#year').textContent = new Date().getFullYear();
-  $$('.email-link').forEach(link => link.href = `mailto:${data.email}`);
-  $$('.email-text').forEach(el => el.textContent = data.email);
 
   const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
   let userPaused = false;
-  try { userPaused = localStorage.getItem('tanzib-motion-paused') === 'true'; } catch {}
   let paused = false;
   const setMotion = () => {
     paused = motionPreference.matches || userPaused || data.appearance?.motion === false;
     document.documentElement.classList.toggle('motion-paused', paused);
-    const button = $('#motion-toggle');
-    button.setAttribute('aria-pressed', String(paused));
-    button.innerHTML = `${icon(paused ? 'play' : 'pause')}<span>${motionPreference.matches ? 'Reduced motion on' : paused ? 'Resume animations' : 'Pause animations'}</span>`;
-    button.disabled = motionPreference.matches || data.appearance?.motion === false;
     if (paused) $$('.tilt').forEach(el => { el.style.removeProperty('--rx'); el.style.removeProperty('--ry'); });
     $$('.hero-video,.card-video').forEach(video => {
       if (paused) video.pause();
@@ -38,7 +29,6 @@
   };
   setMotion();
   motionPreference.addEventListener('change', setMotion);
-  $('#motion-toggle').addEventListener('click', () => { userPaused = !userPaused; try { localStorage.setItem('tanzib-motion-paused', String(userPaused)); } catch {} setMotion(); });
 
   const tilt = element => {
     element.addEventListener('pointermove', event => {
@@ -70,6 +60,7 @@
     menuToggle.setAttribute('aria-expanded', String(!menu.hidden)); menuToggle.setAttribute('aria-label', menu.hidden ? 'Open menu' : 'Close menu');
   });
   $$('a', menu).forEach(link => link.addEventListener('click', closeMenu));
+  menuToggle.addEventListener('click', () => menuToggle.classList.toggle('is-open', !menu.hidden));
   document.addEventListener('keydown', event => { if (event.key === 'Escape' && !menu.hidden) { closeMenu(); menuToggle.focus(); } });
   document.addEventListener('click', event => { if (!menu.hidden && !event.target.closest('.site-header')) closeMenu(); });
 

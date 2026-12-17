@@ -25,25 +25,10 @@
   }), { threshold: .6 });
   $$('[data-count]').forEach(el => { if (!quiet()) el.textContent = el.dataset.decimals ? '0.0' : '0'; counter.observe(el); });
 
-  // Header: smart hide, dark tone over dark zones, page progress, and the phone section chip.
+  // Header: smart hide, dark tone over dark zones and page progress.
   const header = $('.site-header'), menu = $('#mobile-menu');
   const darkZones = $$('.lx-band, .contact-panel');
-  const chapters = $$('main > section[id]').filter(s => s.id !== 'top');
-  const names = { about: 'About', work: 'Work', process: 'Process', pricing: 'Pricing', reviews: 'Reviews', faq: 'FAQ', contact: 'Contact' };
-  const chipNo = $('.st-chip-no'), chipRoll = $('.st-chip-roll');
-  let lastY = scrollY, chipId = '', headTick = false;
-  const setChip = section => {
-    if (!chipRoll || section.id === chipId) return;
-    chipId = section.id;
-    chipNo.textContent = ($('.eyebrow', section)?.dataset.lxIndex || '').replace(/[()]/g, '') || String(chapters.indexOf(section) + 1).padStart(2, '0');
-    const label = names[section.id] || section.id;
-    const old = $$(':scope > span', chipRoll);
-    if (quiet()) { chipRoll.innerHTML = `<span>${label}</span>`; return; }
-    const next = document.createElement('span'); next.textContent = label; next.className = 'is-in';
-    old.forEach(o => { o.classList.add('is-out'); setTimeout(() => o.remove(), 520); });
-    chipRoll.append(next);
-    requestAnimationFrame(() => requestAnimationFrame(() => next.classList.remove('is-in')));
-  };
+  let lastY = scrollY, headTick = false;
   const onHeader = () => {
     headTick = false;
     const y = scrollY, h = header.offsetHeight, open = menu && !menu.hidden;
@@ -55,9 +40,6 @@
     root.classList.toggle('st-hdr-dark', !!zone);
     root.classList.toggle('st-hdr-bleed', !!zone?.matches('.lx-band'));
     header.style.setProperty('--hp', (y / Math.max(1, document.documentElement.scrollHeight - innerHeight)).toFixed(4));
-    const current = chapters.filter(s => s.offsetParent && s.getBoundingClientRect().top < h + 40).at(-1);
-    root.classList.toggle('st-chip-on', !!current && y > innerHeight * .5);
-    if (current) setChip(current);
   };
   addEventListener('scroll', () => { if (!headTick) { headTick = true; requestAnimationFrame(onHeader); } }, { passive: true });
   addEventListener('resize', onHeader);

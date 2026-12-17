@@ -5,7 +5,7 @@
   const main = $('#main');
   const title = $('#work-title');
   const homeWorkTitle = title.textContent;
-  const galleryTitle = window.PORTFOLIO.galleryTitle || 'Every cut. Every kind of story.';
+  const galleryTitle = 'Every cut. Every kind of story.';
   let transitioning = false;
   let activeTransition, navigationSequence = 0;
   let homeScroll = 0;
@@ -115,7 +115,6 @@
     aboutEl.style.setProperty('--scene-travel',String(progress));
   }
   window.addEventListener('scroll',()=>{if(!scheduled){scheduled=true;requestAnimationFrame(updateDepth);}},{passive:true});
-  $('#motion-toggle').addEventListener('click',updateDepth);
   const hero=$('.hero-reel');
   hero.addEventListener('pointermove',e=>{
     if(reduced()||e.pointerType!=='mouse')return;
