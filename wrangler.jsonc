@@ -5,6 +5,8 @@
   "compatibility_date": "2026-10-15",
   "assets": { "directory": "deploy/dist", "binding": "ASSETS" },
   "r2_buckets": [{ "binding": "BUCKET", "bucket_name": "tanzib-videos" }],
+  // Anonymous visit stats (admin → Visitors). Schema: worker/analytics.sql.
+  "d1_databases": [{ "binding": "STATS", "database_name": "tanzib-analytics", "database_id": "c3447333-f9c8-4b26-9ce6-d3f35cba7a1a" }],
   "vars": {
     // Files not in the bucket fall back to the public R2 address (local dev has an empty bucket).
     "MEDIA_FALLBACK": "https://pub-dd78fff1813b46d2a9deee8e5e7868be.r2.dev/",

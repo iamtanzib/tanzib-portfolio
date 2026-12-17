@@ -127,3 +127,20 @@ html.st-chip-on .wordmark [data-name],html.st-chip-on .wordmark .brand-dot{max-w
 .calendar-status:before{border-color:#dbe6fb;border-top-color:var(--acc)}
 .tm-lane.is-auto{scroll-snap-type:none;-webkit-mask:linear-gradient(90deg,#0000,#000 6%,#000 94%,#0000);mask:linear-gradient(90deg,#0000,#000 6%,#000 94%,#0000)}
 .tm-lane.is-auto .tm-group[aria-hidden=true]{display:flex}
+
+/* ---- Contact panel: the same blue button as the rest of the site, a clean round photo, no leftover purple. */
+.social-call{position:relative;isolation:isolate;overflow:hidden;border:0;box-shadow:inset 0 1px 0 #ffffff40,0 8px 20px -12px #1f6fffaa}
+.social-call:before{content:'';position:absolute;inset:0;z-index:-1;background:var(--acc2);transform:translateY(101%);transition:transform .55s var(--rv-ease)}
+.social-call:hover{background:linear-gradient(135deg,#4b8dff,var(--acc) 55%,var(--acc2));box-shadow:0 14px 30px -12px #1f6fff99}
+.social-call:hover:before,.social-call:focus-visible:before{transform:none}
+.social-call small{color:#dbe8ff}
+.contact-launcher .social-avatar{transform:none;padding:0;border:2px solid #fff;background:var(--acc-soft);box-shadow:0 0 0 1.5px var(--acc),0 6px 14px -6px #0f2a5c55}
+.social-menu-heading h2{color:var(--lx-ink,#0f0e12)}
+.social-menu-heading p,.social-menu-note{color:#6b7284}
+.social-menu-note{font-size:10px;white-space:normal;text-align:center;margin-top:16px}
+
+/* ---- Shine: a soft streak of light crosses the blue buttons on hover. */
+.button:not(.button-white){position:relative}
+.button:not(.button-white):after,.social-call:after{content:'';position:absolute;top:0;bottom:0;left:-70%;width:45%;background:linear-gradient(100deg,transparent,#ffffff55 50%,transparent);transform:skewX(-18deg);pointer-events:none}
+.button:not(.button-white):hover:after,.social-call:hover:after{left:135%;transition:left .8s var(--rv-ease)}
+@media(prefers-reduced-motion:reduce){.button:after,.social-call:after{display:none}}

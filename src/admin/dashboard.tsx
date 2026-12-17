@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { Film, Type, MessagesSquare, HelpCircle, UserRound, Phone, Palette, Smile, Image as ImageIcon, History, Plus, Trash2, ChevronUp, ChevronDown, GripVertical, Eye, EyeOff, Save, Upload, Check, Menu, X, RotateCcw, Download, Globe, Loader2, Camera, ArrowUpRight, ExternalLink } from 'lucide-react';
+import { Film, Type, MessagesSquare, HelpCircle, UserRound, Phone, Palette, Smile, Image as ImageIcon, History, Plus, Trash2, ChevronUp, ChevronDown, GripVertical, Eye, EyeOff, Save, Upload, Check, Menu, X, RotateCcw, Download, Globe, Loader2, Camera, ArrowUpRight, ExternalLink, BarChart3 } from 'lucide-react';
 import catalog from '../../worker/build/copy-catalog.json';
 
 type Any = any;
 const TABS = [
-  ['videos', 'Videos', Film], ['text', 'Page text', Type], ['reviews', 'Reviews', MessagesSquare], ['faq', 'FAQ', HelpCircle],
+  ['visitors', 'Visitors', BarChart3], ['videos', 'Videos', Film], ['text', 'Page text', Type], ['reviews', 'Reviews', MessagesSquare], ['faq', 'FAQ', HelpCircle],
   ['profile', 'Profile & SEO', UserRound], ['contact', 'Contact & booking', Phone], ['design', 'Design', Palette], ['pip', 'Pip helper', Smile],
   ['media', 'Uploads', ImageIcon], ['history', 'History & backup', History]
 ] as const;
@@ -58,6 +58,7 @@ const probe = (src: string) => new Promise<{ duration: number; w: number; h: num
 
 export default function Dashboard() {
   const [draft, setDraft] = useState<Any>(null), [saved, setSaved] = useState(''), [published, setPublished] = useState(''), [revision, setRevision] = useState(0), [publishedAt, setPublishedAt] = useState<string | null>(null);
+  const [stats, setStats] = useState<Any>(null), [days, setDays] = useState(7);
   const [tab, setTab] = useState<string>(new URL(location.href).searchParams.get('tab') || 'videos'), [busy, setBusy] = useState(''), [notice, setNotice] = useState(''), [error, setError] = useState('');
   const [media, setMedia] = useState<Any[]>([]), [versions, setVersions] = useState<Any[]>([]), [nav, setNav] = useState(false), [filter, setFilter] = useState('all'), [open, setOpen] = useState<string | null>(null);
   const [upload, setUpload] = useState<{ id: string; p: number } | null>(null), [cover, setCover] = useState<{ index: number; src: string } | null>(null), [confirm, setConfirm] = useState<Any>(null), [drag, setDrag] = useState<number | null>(null);
@@ -69,7 +70,7 @@ export default function Dashboard() {
   useEffect(() => { draftRef.current = draft; }, [draft]);
   useEffect(() => { if (!dirty) return; const w = (e: BeforeUnloadEvent) => { e.preventDefault(); e.returnValue = ''; }; addEventListener('beforeunload', w); return () => removeEventListener('beforeunload', w); }, [dirty]);
   useEffect(() => { if (!notice) return; const t = setTimeout(() => setNotice(''), 4000); return () => clearTimeout(t); }, [notice]);
-  useEffect(() => { if (tab === 'media') api('media').then(setMedia).catch(e => setError(e.message)); if (tab === 'history') api('versions').then(setVersions).catch(e => setError(e.message)); }, [tab]);
+  useEffect(() => { if (tab === 'media') api('media').then(setMedia).catch(e => setError(e.message)); if (tab === 'history') api('versions').then(setVersions).catch(e => setError(e.message)); if (tab === 'visitors') api('stats?days=' + days).then(setStats).catch(e => setError(e.message)); }, [tab, days]);
 
   const set = (path: string, value: Any) => setDraft((old: Any) => { const next = structuredClone(old), keys = path.split('.'); let t = next; for (const k of keys.slice(0, -1)) t = t[k] ??= {}; t[keys.at(-1)!] = value; return next; });
   const get = (path: string) => path.split('.').reduce((v: Any, k) => v?.[k], draft);
@@ -201,7 +202,8 @@ export default function Dashboard() {
     <section className="card"><h2>Earlier versions</h2><p className="card-copy">Each publish keeps the version it replaced. Restoring puts it in your draft so you can check it first.</p>{versions.map(v => <div className="history-row" key={v.id}><span><strong>{v.label}</strong><small>{when(v.created_at)}</small></span><button className="secondary small" onClick={() => setConfirm({ title: 'Restore this version into your draft?', text: 'Your current draft is replaced. The live site stays the same until you publish.', action: () => run('Restoring', async () => { await api('restore', 'POST', { id: v.id, revision }); await load(); setNotice('Restored into your draft.'); }) })}><RotateCcw size={14} />Restore</button></div>)}{!versions.length && <p className="empty">Your first publish creates the first restore point.</p>}</section></>;
 
   const current = TABS.find(t => t[0] === tab) || TABS[0];
-  const pages: Record<string, Any> = { videos: videosPage, text: <>{sectionsCard}{textPage}</>, reviews: reviewsPage, faq: faqPage, profile: profilePage, contact: contactPage, design: designPage, pip: pipPage, media: mediaPage, history: historyPage };
+  const visitorsPage = <Visitors stats={stats} days={days} setDays={setDays} projects={draft.projects} />;
+  const pages: Record<string, Any> = { visitors: visitorsPage, videos: videosPage, text: <>{sectionsCard}{textPage}</>, reviews: reviewsPage, faq: faqPage, profile: profilePage, contact: contactPage, design: designPage, pip: pipPage, media: mediaPage, history: historyPage };
   return <div className="admin-shell">
     <aside className={'admin-sidebar' + (nav ? ' open' : '')}><a className="admin-brand" href="/" target="_blank" rel="noreferrer"><span>t.</span><div>{draft.name}<small>Site manager</small></div></a>
       <nav>{TABS.map(([id, label, Icon]) => <button key={id} className={tab === id ? 'active' : ''} onClick={() => { setTab(id); setNav(false); scrollTo(0, 0); }}><Icon size={17} />{label}{id === 'videos' && <b>{draft.projects.length}</b>}</button>)}</nav>
@@ -240,4 +242,37 @@ function CoverPicker({ src, onPick, onClose, busy }: { src: string; onPick: (b: 
     <div className="button-row"><small>{mmss(t)} / {mmss(d)}</small><button className="secondary small" onClick={() => v.current && (v.current.currentTime = Math.max(0, t - 1 / 25))}>‹ Frame</button><button className="secondary small" onClick={() => v.current && (v.current.currentTime = t + 1 / 25)}>Frame ›</button><button className="primary" disabled={busy || !d} onClick={grab}>{busy ? <Loader2 size={15} className="spin" /> : <Check size={15} />}Use this frame</button></div>
     {err && <p className="error-text">{err}</p>}
   </section></div>;
+}
+
+// ---- Visitors: anonymous stats from src/track.js (no cookies, no IPs).
+const secs = (s: number) => s >= 60 ? `${Math.floor(s / 60)}m ${Math.round(s % 60)}s` : `${Math.round(s)}s`;
+const median = (a: number[]) => { const b = a.filter(n => n > 0).sort((x, y) => x - y); return b.length ? b[Math.floor(b.length / 2)] : 0; };
+const count = (items: string[]) => Object.entries(items.reduce((m: Record<string, number>, k) => (m[k] = (m[k] || 0) + 1, m), {})).sort((a, b) => b[1] - a[1]);
+const ACT: Record<string, string> = { 'book-call': 'Book a call', whatsapp: 'WhatsApp' };
+function Visitors({ stats, days, setDays, projects }: { stats: Any; days: number; setDays: (n: number) => void; projects: Any[] }) {
+  const range = <div className="chips">{[[1, 'Today'], [7, '7 days'], [30, '30 days'], [90, '90 days']].map(([n, l]) => <button key={n} className={days === n ? 'on' : ''} onClick={() => setDays(n as number)}>{l}</button>)}</div>;
+  if (!stats) return <section className="card">{range}<p className="empty"><Loader2 size={16} className="spin" /> Loading…</p></section>;
+  const rows: Any[] = stats.rows, title = (id: string) => projects.find(p => p.id === id)?.title || id;
+  const label = (a: string) => ACT[a] || (a.startsWith('video:') ? '▶ ' + title(a.slice(6)) : a.replace(/^(\w+):/, (_, k) => ({ social: '', menu: 'Menu → ', link: '↗ ' } as Any)[k] ?? k + ': '));
+  const acts = rows.flatMap(r => r.acts.map((x: Any) => x.a));
+  const n = (a: string) => rows.filter(r => r.acts.some((x: Any) => x.a === a)).length;
+  const bars = (head: string, list: [string, number][], empty = 'Nothing yet.') => <section className="card"><h2>{head}</h2>{list.length ? <div className="st-bars">{list.slice(0, 8).map(([k, v]) => <div key={k}><span title={k}>{k}</span><i style={{ width: `${Math.max(4, v / list[0][1] * 100)}%` }} /><b>{v}</b></div>)}</div> : <p className="empty">{empty}</p>}</section>;
+  const lcp = median(rows.map(r => r.lcp)), withErr = rows.filter(r => r.errs.length);
+  return <>
+    <section className="card"><div className="card-heading"><h2>Who visited your site</h2>{range}</div>
+      <p className="card-copy">Anonymous: no names, no cookies, no IP addresses. Your own visits while signed in here are not counted. Kept for 180 days.</p>
+      <div className="st-kpis">{[['Visits', rows.length], ['Avg. time on site', secs(rows.reduce((a, r) => a + (r.active || 0), 0) / (rows.length || 1))], ['Clicked Book a call', n('book-call')], ['Clicked WhatsApp', n('whatsapp')], ['Played a video', rows.filter(r => r.acts.some((x: Any) => x.a.startsWith('video:'))).length], ['Page ready in', lcp ? (lcp / 1000).toFixed(1) + 's' : '—'], ['Visits with errors', withErr.length]].map(([k, v]) => <div key={k as string}><b>{v}</b><small>{k}</small></div>)}</div>
+      {lcp > 2500 && <p className="help-note">Google wants the page ready in under 2.5 s. Most visitors waited longer: check the slow visits below.</p>}</section>
+    <div className="st-grid">
+      {bars('Where they came from', count(rows.map(r => r.source || r.ref || 'Direct / typed the link')))}
+      {bars('Countries', count(rows.map(r => r.country ? new Intl.DisplayNames(['en'], { type: 'region' }).of(r.country) || r.country : 'Unknown')))}
+      {bars('Devices', count(rows.map(r => `${r.device} · ${r.os} · ${r.browser}`)))}
+      {bars('What they clicked', count(acts.map(label)))}
+      {bars('How far they scrolled', count(rows.map(r => r.scroll >= 90 ? 'To the end' : r.scroll >= 50 ? 'Past halfway' : r.scroll >= 15 ? 'A little' : 'Not at all')))}
+      {bars('Errors they hit', count(withErr.flatMap(r => r.errs)), 'No errors. 👍')}
+    </div>
+    <section className="card"><h2>Latest visits</h2>{rows.length ? <div className="st-table"><table><thead><tr><th>When</th><th>From</th><th>Device</th><th>Came from</th><th>Time</th><th>Scrolled</th><th>Ready in</th><th>What they did</th></tr></thead><tbody>
+      {rows.slice(0, 150).map(r => <tr key={r.id} className={r.errs.length ? 'st-err' : ''} title={r.errs.join('\n')}><td>{when(new Date(r.ts).toISOString())}</td><td>{[r.city, r.country].filter(Boolean).join(', ') || '—'}</td><td>{r.device} · {r.browser}</td><td>{r.source || r.ref || 'Direct'}{r.path !== '/' ? ` → ${r.path}` : ''}</td><td>{secs(r.active || 0)}</td><td>{r.scroll || 0}%</td><td>{r.lcp ? (r.lcp / 1000).toFixed(1) + 's' : '—'}</td><td>{r.acts.filter((x: Any) => !x.a.startsWith('menu:')).map((x: Any) => label(x.a)).join(', ') || '—'}{r.errs.length ? ` · ⚠ ${r.errs.length} error${r.errs.length > 1 ? 's' : ''}` : ''}</td></tr>)}
+    </tbody></table></div> : <p className="empty">No visits in this period yet.</p>}</section>
+  </>;
 }

@@ -15,7 +15,7 @@ for (const f of fs.readdirSync(OUT)) if (f !== 'admin') fs.rmSync(OUT + f, { rec
 fs.mkdirSync(WB, { recursive: true });
 
 const css = transformSync(['styles', 'premium', 'social', 'experience', 'pet', 'cms', 'overrides', 'luxe', 'studio', 'showcase', 'polish'].map(n => read(n + '.css')).join('\n'), { loader: 'css', minify: true }).code;
-const js = transformSync(['cms', 'premium', 'social', 'app', 'showcase', 'experience', 'pet', 'luxe', 'studio', 'polish'].map(n => read(n + '.js')).join(';\n'), { minify: true, target: 'es2020' }).code;
+const js = transformSync(['cms', 'premium', 'social', 'app', 'showcase', 'experience', 'pet', 'luxe', 'studio', 'polish', 'track'].map(n => read(n + '.js')).join(';\n'), { minify: true, target: 'es2020' }).code;
 const cssName = `site.${hash(css)}.css`, jsName = `site.${hash(js)}.js`;
 fs.writeFileSync(OUT + cssName, css);
 fs.writeFileSync(OUT + jsName, js);
@@ -39,6 +39,7 @@ fs.writeFileSync(WB + '404.html', `<!doctype html><html lang="en"><head><meta ch
 
 fs.cpSync(S + 'assets', OUT + 'assets', { recursive: true });
 fs.cpSync(S + 'fonts', OUT + 'fonts', { recursive: true });
+fs.copyFileSync(S + 'favicon.ico', OUT + 'favicon.ico');
 fs.writeFileSync(OUT + 'site.webmanifest', JSON.stringify({ name: `${data.name}, video editor`, short_name: data.name, start_url: '/', display: 'standalone', background_color: data.appearance.background, theme_color: data.appearance.accent, icons: [{ src: '/assets/icon-192.png?v=2', sizes: '192x192', type: 'image/png' }, { src: '/assets/icon-512.png?v=2', sizes: '512x512', type: 'image/png' }] }));
 fs.writeFileSync(OUT + '_headers', [
   '/site.*\n  Cache-Control: public, max-age=31536000, immutable',

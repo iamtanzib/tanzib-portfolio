@@ -60,3 +60,14 @@ test('llms.txt names the person and every tab', () => {
   assert.ok(t.startsWith(`# ${data.name}`));
   for (const c of data.categories) assert.ok(t.includes(c.label));
 });
+
+test('full name in Google data, first name on the wordmark, favicon.ico linked', () => {
+  const html = page({ ...data, name: 'Tanzib Sajib' });
+  const ld = JSON.parse(/<script type="application\/ld\+json">(.*?)<\/script>/.exec(html)[1])['@graph'];
+  assert.equal(ld.find(n => n['@type'] === 'Person').name, 'Tanzib Sajib');
+  assert.deepEqual(ld.find(n => n['@type'] === 'WebSite').alternateName, ['Tanzib', 'example.com']);
+  assert.match(html, /<span data-short-name>Tanzib<\/span><span class="brand-dot">/);
+  assert.ok(!html.includes('<span data-short-name>Tanzib Sajib'));
+  assert.match(html, /profile:last_name" content="Sajib"/);
+  assert.match(html, /<link rel="icon" href="\/favicon.ico" sizes="48x48">/);
+});

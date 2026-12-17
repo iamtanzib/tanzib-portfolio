@@ -1,5 +1,5 @@
 // Cloudflare Worker: renders the pages from the published content, streams media from R2 and runs the admin API.
-// Bindings: ASSETS (static files), BUCKET (R2 tanzib-videos). Secret: ADMIN_PASSWORD.
+// Bindings: ASSETS (static files), BUCKET (R2 tanzib-videos), STATS (D1 tanzib-analytics, optional). Secret: ADMIN_PASSWORD.
 import tpl from './build/template.html';
 import notFound from './build/404.html';
 import defaults from './build/content.json';
@@ -11,6 +11,9 @@ const SEC = { 'x-content-type-options': 'nosniff', 'referrer-policy': 'strict-or
 class E extends Error { constructor(s, m) { super(m); this.status = s; } }
 const J = (v, s = 200, h = {}) => new Response(JSON.stringify(v), { status: s, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', ...SEC, ...h } });
 const enc = new TextEncoder();
+// IndexNow: Bing (and through it ChatGPT search, Copilot, Yandex) recrawls on publish. The key is public by design.
+const INDEXNOW_KEY = '905bae3dbb8923e1c7d8bd45cf6bb759';
+const indexNow = origin => fetch('https://api.indexnow.org/indexnow', { method: 'POST', headers: { 'content-type': 'application/json; charset=utf-8' }, body: JSON.stringify({ host: new URL(origin).host, key: INDEXNOW_KEY, urlList: [origin + '/', origin + '/work'] }) }).catch(() => {});
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
 
 // ---- Content state (R2 JSON). Cached per isolate for a few seconds so page views don't each hit R2.
@@ -86,7 +89,7 @@ async function saveDraft(env, value, revision) {
   return { revision: next.revision, updatedAt: next.updatedAt };
 }
 
-async function api(req, env, path) {
+async function api(req, env, path, ctx) {
   const url = new URL(req.url);
   if (req.method !== 'GET' && req.headers.get('origin') !== url.origin) throw new E(403, 'This action must come from your dashboard.');
   if (path === 'login' && req.method === 'POST') {
@@ -108,6 +111,7 @@ async function api(req, env, path) {
     versions.unshift({ id: crypto.randomUUID(), content: s.published, created_at: time, label: s.publishedAt ? 'Before publish on ' + time.slice(0, 10) : 'Original site' });
     await env.BUCKET.put(VERSIONS, JSON.stringify(versions.slice(0, 40)));
     await writeState(env, { ...s, published: { ...s.draft, updatedAt: time }, publishedAt: time });
+    if (env.SITE_URL) ctx.waitUntil(indexNow(env.SITE_URL));
     return J({ publishedAt: time });
   }
   if (path === 'versions') { const vo = await env.BUCKET.get(VERSIONS); return J((vo ? await vo.json() : []).map(({ id, created_at, label }) => ({ id, created_at, label }))); }
@@ -159,7 +163,44 @@ async function api(req, env, path) {
     await env.BUCKET.delete(b.id);
     return J({ ok: true });
   }
+  // Visit stats for the Visitors tab; rows older than 180 days are dropped here.
+  if (path === 'stats' && req.method === 'GET') {
+    if (!env.STATS) return J({ rows: [], off: true });
+    const days = Math.min(180, Math.max(1, Number(url.searchParams.get('days')) || 7));
+    await env.STATS.prepare('DELETE FROM visits WHERE ts < ?').bind(Date.now() - 180 * 864e5).run();
+    const { results } = await env.STATS.prepare('SELECT * FROM visits WHERE ts > ? ORDER BY ts DESC LIMIT 5000').bind(Date.now() - days * 864e5).all();
+    return J({ rows: results.map(r => ({ ...r, acts: JSON.parse(r.acts || '[]'), errs: JSON.parse(r.errs || '[]') })) });
+  }
   throw new E(404, 'Not found.');
+}
+
+// ---- Anonymous visit beacon from src/track.js. Never fails loudly: a stats problem must not show on the site.
+const BOT = /bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit|whatsapp|python|curl|wget/i;
+const num = (v, max) => Number.isFinite(+v) ? Math.max(0, Math.min(max, Math.round(+v))) : null;
+const str = (v, n) => typeof v === 'string' ? v.slice(0, n) : '';
+function agent(ua) {
+  const device = /iPad|Tablet/i.test(ua) ? 'Tablet' : /Mobi|Android|iPhone/i.test(ua) ? 'Phone' : 'Desktop';
+  const browser = /Edg\//.test(ua) ? 'Edge' : /OPR\/|Opera/.test(ua) ? 'Opera' : /SamsungBrowser/.test(ua) ? 'Samsung' : /FBAN|FBAV|Instagram/.test(ua) ? 'In-app' : /Firefox\//.test(ua) ? 'Firefox' : /Chrome\//.test(ua) ? 'Chrome' : /Safari\//.test(ua) ? 'Safari' : 'Other';
+  const os = /iPhone|iPad|iOS/.test(ua) ? 'iOS' : /Android/.test(ua) ? 'Android' : /Windows/.test(ua) ? 'Windows' : /Mac OS/.test(ua) ? 'Mac' : /Linux/.test(ua) ? 'Linux' : 'Other';
+  return { device, browser, os };
+}
+async function track(req, env) {
+  const ua = req.headers.get('user-agent') || '', url = new URL(req.url);
+  if (!env.STATS || req.headers.get('origin') !== url.origin || BOT.test(ua) || await authed(req, env)) return new Response(null, { status: 204 });
+  const body = await req.text();
+  if (body.length > 20000) return new Response(null, { status: 204 });
+  let v; try { v = JSON.parse(body); } catch { return new Response(null, { status: 204 }); }
+  if (!/^[\w-]{8,48}$/.test(v.id || '')) return new Response(null, { status: 204 });
+  let ref = ''; try { const r = new URL(v.ref); if (r.host !== url.host) ref = r.host.replace(/^www\./, ''); } catch {}
+  const q = new URLSearchParams(str(v.q, 300)), source = str(q.get('utm_source') || q.get('ref') || q.get('fbclid') && 'facebook' || q.get('gclid') && 'google ads' || '', 60);
+  const { device, browser, os } = agent(ua), cf = req.cf || {};
+  const list = (a, n, f) => JSON.stringify(Array.isArray(a) ? a.slice(0, n).map(f) : []);
+  await env.STATS.prepare(`INSERT INTO visits (id, ts, updated, path, ref, source, country, city, device, browser, os, lang, width, ttfb, load_ms, lcp, active, scroll, acts, errs)
+    VALUES (?1, ?2, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18, ?19)
+    ON CONFLICT(id) DO UPDATE SET updated = ?2, ttfb = coalesce(?13, ttfb), load_ms = coalesce(?14, load_ms), lcp = coalesce(?15, lcp), active = max(coalesce(active, 0), ?16), scroll = max(coalesce(scroll, 0), ?17), acts = ?18, errs = ?19`)
+    .bind(v.id, Date.now(), str(v.path, 80), ref, source, str(cf.country, 4), str(cf.city, 60), device, browser, os, str(v.lang, 20), num(v.w, 10000), num(v.ttfb, 600000), num(v.load, 600000), num(v.lcp, 600000), num(v.active, 86400) || 0, num(v.scroll, 100) || 0,
+      list(v.acts, 40, x => ({ t: num(x?.t, 86400), a: str(x?.a, 80) })), list(v.errs, 10, x => str(x, 300))).run();
+  return new Response(null, { status: 204 });
 }
 
 // ---- Pages.
@@ -169,7 +210,9 @@ export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url), p = url.pathname, origin = env.SITE_URL || url.origin;
     try {
-      if (p.startsWith('/api/admin/')) return await api(req, env, p.slice('/api/admin/'.length));
+      if (p.startsWith('/api/admin/')) return await api(req, env, p.slice('/api/admin/'.length), ctx);
+      if (p === '/api/t' && req.method === 'POST') return await track(req, env).catch(e => { console.error('stats failed', e?.stack || e); return new Response(null, { status: 204 }); });
+      if (p === `/${INDEXNOW_KEY}.txt`) return new Response(INDEXNOW_KEY, { headers: { 'content-type': 'text/plain; charset=utf-8' } });
       if (p.startsWith('/v/')) return await media(req, env, ctx, decodeURIComponent(p.slice(3)));
       if (req.method !== 'GET' && req.method !== 'HEAD') return new Response('Method not allowed', { status: 405 });
       // One canonical host: send *.workers.dev visitors to the real domain once SITE_URL is set.

@@ -58,7 +58,7 @@
   // Footer signature: letters rise in when it reaches the viewport.
   const sig = $('.lx-signature');
   if (sig) {
-    const name = $('[data-name]', sig);
+    const name = $('[data-short-name]', sig);
     const letters = [...name.textContent].map((ch, i) => `<span class="lx-ch" style="--i:${i}">${ch === ' ' ? '&nbsp;' : ch.replace(/[&<>"]/g, '')}</span>`).join('');
     name.innerHTML = letters;
     $('.brand-dot', sig).classList.add('lx-ch'); $('.brand-dot', sig).style.setProperty('--i', name.textContent.length);

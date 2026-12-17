@@ -16,19 +16,20 @@ export function copyCatalog(tpl) {
 
 const abs = (origin, u) => !u ? '' : /^https?:\/\//.test(u) ? u : origin + (u.startsWith('/') ? u : '/' + u);
 const iso = d => { const [m, s] = String(d || '').split(':').map(Number); return Number.isFinite(m) && Number.isFinite(s) ? `PT${m}M${s}S` : undefined; };
+const first = d => String(d.name || '').split(' ')[0];
 const visible = d => (d.projects || []).filter(p => p.visible !== false && (p.videoUrl || p.poster));
 
 function jsonLd(d, origin, path) {
   const o = origin || '';
   const person = {
-    '@type': 'Person', '@id': `${o}/#person`, name: d.name, alternateName: d.about?.alternateNames?.length ? d.about.alternateNames : [`${d.name} video editor`, 'iamtanzib'],
+    '@type': 'Person', '@id': `${o}/#person`, name: d.name, alternateName: d.about?.alternateNames?.length ? d.about.alternateNames : [...new Set([first(d), `${d.name} video editor`, 'iamtanzib'])].filter(n => n !== d.name),
     jobTitle: d.about?.jobTitle || 'Video editor', description: d.about?.bio, url: `${o}/`, image: abs(o, 'assets/clients/tanzib.jpg'),
     address: { '@type': 'PostalAddress', addressCountry: 'BD' }, homeLocation: { '@type': 'Country', name: d.about?.location || 'Bangladesh' },
     knowsAbout: d.about?.skills, sameAs: [d.instagramUrl, d.xUrl, d.facebookUrl, ...(d.about?.sameAs || [])].filter(Boolean),
     hasOccupation: { '@type': 'Occupation', name: 'Video editor', skills: (d.about?.skills || []).join(', ') }
   };
   const graph = [
-    { '@type': 'WebSite', '@id': `${o}/#website`, url: `${o}/`, name: d.name, description: d.seo?.description, inLanguage: 'en', publisher: { '@id': `${o}/#person` } },
+    { '@type': 'WebSite', '@id': `${o}/#website`, url: `${o}/`, name: d.name, alternateName: [first(d), o.replace(/^https?:\/\//, '')].filter(n => n && n !== d.name), description: d.seo?.description, inLanguage: 'en', publisher: { '@id': `${o}/#person` } },
     { '@type': 'ProfilePage', '@id': `${o}${path}#page`, url: `${o}${path}`, name: d.seo?.title, isPartOf: { '@id': `${o}/#website` }, mainEntity: { '@id': `${o}/#person` }, dateModified: d.updatedAt || undefined },
     person,
     {
@@ -68,10 +69,10 @@ export function render(tpl, d, { origin = '', path = '/', square = false } = {})
     `<meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1, max-snippet:-1">`,
     origin && `<link rel="canonical" href="${esc(url)}">`,
     `<meta name="theme-color" content="${esc(a.background || '#f5f8ff')}">`,
-    `<link rel="icon" href="${esc(d.seo?.favicon || 'assets/favicon.svg?v=2')}" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2"><link rel="manifest" href="site.webmanifest?v=2">`,
+    `<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="${esc(d.seo?.favicon || 'assets/favicon.svg?v=2')}" type="image/svg+xml"><link rel="icon" href="assets/icon-192.png?v=2" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2"><link rel="manifest" href="site.webmanifest?v=2">`,
     `<meta property="og:type" content="profile"><meta property="og:site_name" content="${esc(d.name)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">`,
     origin && `<meta property="og:url" content="${esc(url)}"><meta property="og:image" content="${esc(image)}"><meta property="og:image:width" content="${iw}"><meta property="og:image:height" content="${ih}"><meta property="og:image:alt" content="${esc(d.name)}, video editor">`,
-    `<meta property="profile:first_name" content="${esc(d.name)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}">`,
+    `<meta property="profile:first_name" content="${esc(first(d))}">${d.name.includes(' ') ? `<meta property="profile:last_name" content="${esc(d.name.split(' ').slice(1).join(' '))}">` : ''}<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}">`,
     origin && `<meta name="twitter:image" content="${esc(image)}">`,
     /x\.com\/([\w]+)/.test(d.xUrl || '') && `<meta name="twitter:creator" content="@${esc(/x\.com\/([\w]+)/.exec(d.xUrl)[1])}">`,
     d.seo?.googleVerification && `<meta name="google-site-verification" content="${esc(d.seo.googleVerification)}">`,
@@ -92,6 +93,7 @@ export function render(tpl, d, { origin = '', path = '/', square = false } = {})
       return `<${tag}${pre} data-cms-text="${key}"${post}>${body}</${tag}>`;
     })
     .replace(/<span data-name>[^<]*<\/span>/g, `<span data-name>${esc(d.name)}</span>`)
+    .replace(/<span data-short-name>[^<]*<\/span>/g, `<span data-short-name>${esc(first(d))}</span>`)
     .replace(/data-wa href="[^"]*"/g, `data-wa href="${esc(d.whatsappUrl)}"`)
     .replace(/data-book-call href="[^"]*"/g, `data-book-call href="${esc(d.bookingUrl)}"`)
     .replace(/id="booking-external" href="[^"]*"/, `id="booking-external" href="${esc(d.bookingUrl)}"`)
