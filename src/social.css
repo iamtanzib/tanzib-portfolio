@@ -18,11 +18,11 @@
 .booking-card .booking-options>.button{width:100%;font-size:12px}
 .contact-actions{align-items:flex-start}
 .contact-actions>.text-link{padding-top:15px}
-.contact-main .whatsapp-alternative{color:#fff}
-.contact-main .whatsapp-alternative .social-logo{background:#c5f5ac}
-.contact-main .contact-or{color:#e2d3fb}
-.calc-total>.booking-options{align-items:flex-start}
-.price-card>.booking-options{margin-top:auto}
+
+
+
+
+
 .footer-top .booking-options{gap:4px}
 .footer-top .whatsapp-alternative{font-size:10px}
 .mobile-nav .booking-options{display:flex;align-items:flex-start;gap:0}
@@ -71,7 +71,7 @@
 @keyframes contact-item-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
 @media(max-width:1100px) and (min-width:901px){.header-inner{gap:22px}.header-booking-options .header-cta{font-size:11px;padding:12px 16px}}
 @media(max-width:900px){.header-booking-options{margin-left:auto}.header-booking-options .header-cta{margin-left:0}}
-@media(min-width:641px) and (max-width:900px){.calc-total>.booking-options{grid-column:2;grid-row:2}}
+
 @media(max-width:640px){.header-booking-options{gap:0}.header-booking-options .header-cta{font-size:10px;padding:10px 12px;gap:7px}.header-booking-options .whatsapp-alternative{font-size:8px;min-height:17px;gap:4px}.header-booking-options .social-logo{width:10px;height:10px}.header-inner{gap:12px}.hero-actions{gap:19px}.hero-actions>.text-link{padding-top:14px}.hero-actions .booking-options{gap:6px}.whatsapp-alternative{font-size:10px}.whatsapp-alternative .social-logo{width:14px;height:14px}.work-callout>.booking-options{align-items:flex-start}.contact-actions{gap:18px}.contact-actions .whatsapp-alternative{font-size:10px}.booking-card .booking-options>.button{font-size:12px}.footer-top .whatsapp-alternative{font-size:9px}.contact-launcher{right:max(17px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom))}.social-toggle{width:57px;height:57px}.social-toggle-face{width:29px;height:29px}.social-menu{width:min(290px,calc(100vw - 34px));bottom:74px;padding:20px;border-radius:24px}.social-menu-heading{margin-bottom:20px}.social-platform{min-height:73px}.social-action{min-height:57px}}
 @media(max-height:530px){.social-menu{max-height:calc(100dvh - 110px);overflow-y:auto}.social-menu:after{display:none}}
 @media(prefers-reduced-motion:reduce){.social-menu,.social-platform,.social-action{animation:none}.social-toggle,.social-toggle-face,.social-toggle-close{transition:none}}

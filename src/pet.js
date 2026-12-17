@@ -30,12 +30,12 @@
   function welcome(){
     stage=-1;clearTour();title.textContent=petConfig.greeting || 'Hey, I’m Pip.';
     copy.textContent=petConfig.intro || 'Let me help you find your next great edit.';
-    actions.innerHTML=button('tour','Take the quick tour',true)+`<div class="pet-option-grid">${button('styles','Find my style')}${button('project','I have a project')}</div>`;
+    actions.innerHTML=button('tour','Take the quick tour',true)+`<div class="pet-option-grid">${button('styles','Find my style')}${button('price','What does it cost?')}${button('project','I have a project')}</div>`;
   }
   const steps=[
-    {target:'#work',title:'First, find your feeling.',text:'Tap a preview. Explore the rhythm, captions and motion. These are sample slots, ready for Tanzib’s real work.'},
-    {target:'#pricing',title:'A little clarity on cost.',text:'Pick your format or mix a bundle. These sample prices give you a starting point; Tanzib will quote your project.'},
-    {target:'#contact',title:'Good ideas start here.',text:'Bring a reference, a rough idea, or just your questions. A free 30-minute call is a simple next step.'}
+    {target:'#work',title:'Start with the work.',text:'Real edits for real clients. Hover or tap a card for a quick preview, then open it to watch with sound.'},
+    {target:'#reviews',title:'Hear it from clients.',text:'Real words from people Tanzib edits for, straight from WhatsApp, Slack and Instagram.'},
+    {target:'#pricing',title:'Pricing, made for you.',text:'No fixed packages. On a quick call Tanzib builds a price around your budget and your goals.'}
   ];
   async function tour(index){
     stage=index;clearTour();const step=steps[index];
@@ -44,13 +44,13 @@
     openPet(true);
     title.textContent=step.title;copy.textContent=step.text;
     actions.innerHTML=`<div class="pet-progress" aria-label="Tour step ${index+1} of 3">${steps.map((_,i)=>`<i class="${i<=index?'done':''}"></i>`).join('')}<span>${index+1} / 3</span></div>`+
-      (index<2?button('next',index===0?'Next: the budget':'Next: let’s talk',true):booking())+
+      (index<2?button('next',index===0?'Next: client reviews':'Next: pricing',true):booking())+
       `<div class="pet-tour-nav">${index?'<button data-pet-action="previous">← Previous</button>':'<span></span>'}<button data-pet-action="home">End tour</button></div>`;
   }
-  const styles={short:{name:'Reels & shorts',text:'A strong opening, clean captions, and a rhythm that keeps people watching.'},long:{name:'YouTube edits',text:'A story that flows. Thoughtful pacing, B-roll and sound that bring the longer cut together.'},motion:{name:'Motion graphics',text:'Type, shapes and details with personality. Share a reference for the feeling you want.'},graphics:{name:'Thumbnails',text:'One clear idea, readable type and a first impression worth clicking.'}};
+  const styles={short:{name:'Short-form',text:'Reels, Shorts and ads with a strong hook, clean captions and a rhythm that keeps people watching.'},long:{name:'YouTube & VSL',text:'Long-form stories and sales videos with pacing, B-roll and sound that hold attention to the end.'},podcast:{name:'Podcasts',text:'Cold opens and intros that turn a conversation into a scroll-stopping moment.'}};
   function showStyle(category){
     const style=styles[category];title.textContent=style.name+'? Nice.';copy.textContent=style.text;
-    actions.innerHTML=`<a class="pet-primary" data-work-page data-work-category="${category}" href="work.html?work=${category}">Explore this style <span aria-hidden="true">↗</span></a>`+button('project','Talk about my project');
+    actions.innerHTML=button('see-'+category,'Show me these edits',true)+button('project','Talk about my project');
     react();
   }
   actions.addEventListener('click',event=>{
@@ -64,6 +64,8 @@
       stage=-1;clearTour();title.textContent='What are we making?';copy.textContent='Pick a format. I’ll point you toward the right kind of work.';
       actions.innerHTML=`<div class="pet-style-grid">${Object.entries(styles).map(([key,style])=>button('style-'+key,style.name)).join('')}</div><button class="pet-back" data-pet-action="home">← Back</button>`;
     } else if(action.startsWith('style-'))showStyle(action.slice(6));
+    else if(action.startsWith('see-')){openPet(false);clearTour();window.selectPortfolioCategory?.(action.slice(4));window.goToPortfolioSection('#work');}
+    else if(action==='price'){stage=-1;clearTour();title.textContent='What will it cost?';copy.textContent='Every project gets a custom price that fits your budget. Book a quick call or message on WhatsApp and you will have a clear number fast.';actions.innerHTML=booking()+'<button class="pet-back" data-pet-action="home">← Back</button>';react();}
     else if(action==='project'){
       stage=-1;clearTour();title.textContent='Let’s make it happen.';copy.textContent='Tell Tanzib what you’re making, your timeline, and a reference you love. Call or chat—your choice.';
       actions.innerHTML=booking()+'<button class="pet-back" data-pet-action="home">← Back</button>';react('wave');

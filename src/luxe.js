@@ -1,4 +1,4 @@
-/* Luxe layer: intro curtain, heading reveals, magnetic buttons, play cursor, marquee and header state. */
+/* Luxe layer: heading reveals, magnetic buttons, play cursor and header state. */
 (() => {
   'use strict';
   const root = document.documentElement;
@@ -6,22 +6,6 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const quiet = () => root.classList.contains('motion-paused') || matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
-
-  // Intro curtain: counts up, then lifts while the hero's own entrance plays.
-  const curtain = $('.lx-curtain');
-  const endIntro = () => { root.classList.remove('lx-intro'); try { sessionStorage.setItem('lx-intro-seen', '1'); } catch {} };
-  if (curtain && root.classList.contains('lx-intro') && !quiet()) {
-    const count = $('.lx-curtain-count', curtain), start = performance.now(), duration = 1100;
-    const tick = now => {
-      const t = Math.min(1, (now - start) / duration);
-      count.textContent = String(Math.round((1 - Math.pow(1 - t, 3)) * 100)).padStart(2, '0');
-      if (t < 1) return requestAnimationFrame(tick);
-      curtain.classList.add('is-lifting');
-      endIntro();
-      setTimeout(() => curtain.remove(), 1100);
-    };
-    requestAnimationFrame(tick);
-  } else { endIntro(); curtain?.remove(); }
 
   // Headings: serif accent on the last line, then a word-by-word mask reveal.
   const accent = h => {
@@ -55,7 +39,7 @@
     if (e.isIntersecting) { e.target.classList.add('lx-in'); inView.unobserve(e.target); }
   }), { threshold: .25, rootMargin: '0px 0px -8% 0px' });
   const prepareHeading = h => { accent(h); split(h); inView.observe(h); };
-  $$('main h2').forEach(prepareHeading);
+  $$('main h2:not(.tm-title)').forEach(prepareHeading);
   window.addEventListener('tanzib:page', () => { const t = $('#work-title'); if (!t.querySelector('.lx-w')) { t.classList.remove('lx-split', 'lx-in'); prepareHeading(t); } });
 
   // Section labels get an editorial index: (01), (02)…
@@ -70,10 +54,6 @@
     const siblings = [...el.parentElement.children].filter(c => c.classList.contains('reveal'));
     el.style.setProperty('--lx-d', `${siblings.indexOf(el) * 90}ms`);
   });
-
-  // Specialties band: duplicate the track once for a seamless loop.
-  const track = $('.lx-marquee-track');
-  if (track) [...track.children].forEach(item => track.append(item.cloneNode(true)));
 
   // Footer signature: letters rise in when it reaches the viewport.
   const sig = $('.lx-signature');

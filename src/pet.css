@@ -20,14 +20,14 @@
 .header-inner{gap:22px}.desktop-nav{gap:20px}
 .hero-actions .booking-options{gap:14px}.hero-actions .whatsapp-alternative{font-size:12px;min-height:46px;padding:0}
 .hero-actions{gap:22px}.hero-actions>.text-link{padding:0}
-.price-card>.booking-options{gap:12px}.price-card .whatsapp-alternative{font-size:11px;padding:0;min-height:36px}
-.price-card .whatsapp-alternative .social-logo{width:16px;height:16px}
+
+
 .work-callout>.booking-options{align-items:center}.work-callout .whatsapp-alternative{min-height:42px}
-.contact-main .whatsapp-alternative{background:none;border:0;color:#fff}.contact-main .whatsapp-alternative:hover{background:none;color:#d4ffc5}
-.contact-main .whatsapp-alternative .social-logo{background:#d4ffc5}.contact-main .whatsapp-alternative .contact-or{color:#c5adef}
-.contact-main .whatsapp-alternative>span:last-child{text-decoration-color:#c4ace9}
+
+
+
 .booking-card>.booking-options{gap:13px;align-items:center;flex-direction:column}.booking-card .booking-options>.button{width:100%}.booking-card .booking-options>.whatsapp-alternative{width:auto;min-height:28px}
-.calc-total>.booking-options{gap:12px}.footer-top .booking-options{gap:4px}.footer-top .whatsapp-alternative{font-size:11px;min-height:32px;padding:0}
+.footer-top .booking-options{gap:4px}.footer-top .whatsapp-alternative{font-size:11px;min-height:32px;padding:0}
 .faq .whatsapp-alternative{padding:0;min-height:36px}.mobile-nav .booking-options{gap:16px}.mobile-nav .whatsapp-alternative{padding:0;font-size:12px}
 
 .studio-pet{position:fixed;left:max(24px,env(safe-area-inset-left));bottom:max(20px,env(safe-area-inset-bottom));z-index:27;--look-x:0px;--look-y:0px;isolation:isolate;view-transition-name:studio-pet}

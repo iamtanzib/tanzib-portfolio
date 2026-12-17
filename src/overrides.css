@@ -8,10 +8,10 @@
 .depth-reveal.depth-in{clip-path:none}
 .about .about-visual{transition:none}
 #process,#pricing,#reviews,#faq{content-visibility:auto;contain-intrinsic-size:auto 900px}
-.reveal,.depth-reveal,.project-card,.hero-reel,.intro-copy{backface-visibility:hidden}
+.reveal,.depth-reveal,.hero-reel,.intro-copy{backface-visibility:hidden}
 
-.media-slot.has-video .preview-hover,.media-slot.has-video .preview-scrub{display:none}
-.media-slot.has-video .slot-meta,.media-slot.has-video .preview-tag{z-index:3}
-.media-slot.is-playing .slot-meta,.media-slot.is-playing .preview-tag,.media-slot.is-playing .slot-play{opacity:0;pointer-events:none}
-.media-slot.has-video.is-playing{box-shadow:none}
-.media-slot.has-video .slot-play{z-index:3}
+
+
+.media-slot.is-playing .slot-play{opacity:0;pointer-events:none}
+
+

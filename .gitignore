@@ -6,3 +6,5 @@ backups/
 /dist/
 .DS_Store
 ._*
+.claude/
+.wrangler/
